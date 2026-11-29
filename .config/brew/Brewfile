@@ -10,8 +10,6 @@ tap "sjzar/tap", trusted: true
 tap "tw93/tap", trusted: true
 tap "universal-ctags/universal-ctags", trusted: true
 tap "wsgggws/restflow", "https://github.com/wsgggws/RestFlow.git"
-# Run your GitHub Actions locally
-brew "act"
 # Universal Command-Line Interface for Alibaba Cloud
 brew "aliyun-cli"
 # Codec library for encoding and decoding AV1 video streams
