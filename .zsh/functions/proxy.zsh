@@ -12,6 +12,3 @@ proxy_disable() {
     unset NO_PROXY
     echo "Proxy disabled"
 }
-
-# 每次启动 Zsh 自动启用代理
-proxy_enable

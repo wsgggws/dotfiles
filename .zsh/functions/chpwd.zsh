@@ -36,6 +36,10 @@ _project_conda_chpwd() {
   fi
 
   if [[ -n "$environment" ]]; then
+    # 新机器尚未装 Conda 时仍可 cd；显式运行 conda 才报告缺少依赖。
+    local prefix=${CONDA_HOME:-$HOME/miniconda3}
+    [[ ${_CONDA_LAZY_LOADED:-0} == 1 || -r "$prefix/etc/profile.d/conda.sh" ||
+       -x "$prefix/bin/conda" ]] || return 0
     if [[ "${CONDA_DEFAULT_ENV-}" != "$environment" ]]; then
       conda activate "$environment" || return
       typeset -g _PROJECT_CONDA_ENV=$environment

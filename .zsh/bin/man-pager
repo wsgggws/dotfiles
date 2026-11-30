@@ -1,0 +1,38 @@
+#!/bin/bash
+# man 会把排版后的手册送入 stdin。保留原文，确保 bat 故障不吞掉正文。
+set -u
+workdir=$(mktemp -d "${TMPDIR:-/tmp}/man-pager.XXXXXX") || { cat; exit; }
+trap 'rm -rf "$workdir"' EXIT
+
+if command -v col >/dev/null 2>&1; then
+  col -bx > "$workdir/plain"
+else
+  cat > "$workdir/plain"
+fi
+
+render() {
+  bat --paging=never --language=man --style=plain "$workdir/plain" \
+    > "$workdir/colored" 2> "$workdir/error"
+}
+
+page="$workdir/plain"
+if command -v bat >/dev/null 2>&1; then
+  if render; then
+    page="$workdir/colored"
+  elif grep -q 'binary caches.*not compatible' "$workdir/error"; then
+    # bat 升级后旧缓存可能失效。只重建一次，保留自定义主题源文件。
+    if bat cache --build > "$workdir/build.log" 2>&1 && render; then
+      page="$workdir/colored"
+    else
+      printf '[man] bat 缓存重建失败，已回退为纯文本。请执行 bat cache --build 检查。\n' >&2
+    fi
+  else
+    printf '[man] bat 渲染失败，已回退为纯文本。\n' >&2
+  fi
+fi
+
+if [[ -t 1 && ${TERM:-dumb} != dumb ]] && command -v less >/dev/null 2>&1; then
+  less -R "$page"
+else
+  cat "$page"
+fi

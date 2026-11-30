@@ -1,17 +1,9 @@
-# Setup fzf
-# ---------
-if [[ ! "$PATH" == */usr/local/opt/fzf/bin* ]]; then
-  PATH="${PATH:+${PATH}:}/usr/local/opt/fzf/bin"
+# fzf 的安装目录取自 Homebrew 实际前缀，兼容 Intel 和 Apple Silicon。
+if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
+  for integration in completion key-bindings; do
+    script="$HOMEBREW_PREFIX/opt/fzf/shell/$integration.zsh"
+    [[ -r $script ]] && source "$script"
+  done
+  unset integration script
 fi
-
-if [[ $(uname -m) == "arm64" ]]; then
-  export FZF_COMPLETION_PATH="/opt/homebrew/opt/fzf/shell/completion.zsh"
-  export FZF_KEY_BINDINGS_PATH="/opt/homebrew/opt/fzf/shell/key-bindings.zsh"
-else
-  export FZF_COMPLETION_PATH="/usr/local/opt/fzf/shell/completion.zsh"
-  export FZF_KEY_BINDINGS_PATH="/usr/local/opt/fzf/shell/key-bindings.zsh"
-fi
-
-# Source fzf
-source $FZF_COMPLETION_PATH
-source $FZF_KEY_BINDINGS_PATH
+true

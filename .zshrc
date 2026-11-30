@@ -1,70 +1,22 @@
-# =================================
-#     1. Homebrew + zsh-completions
-# =================================
-if type brew &>/dev/null; then
-  # 使用原生方法增加 FPATH（避免重复）
-  FPATH="$(brew --prefix)/share/zsh-completions:$FPATH"
-  FPATH="$(brew --prefix)/share/zsh/site-functions:$FPATH"
+# 入口只描述加载顺序；变量、别名、函数和交互设置分别维护。
+source "$HOME/.zsh/env.zsh"
+[[ -r "$HOME/.zsh/secret.env" ]] && source "$HOME/.zsh/secret.env"
+[[ -r "$HOME/.zsh/local.env" ]] && source "$HOME/.zsh/local.env"
 
-  autoload -Uz compinit
-  # 使用安全模式，避免 Homebrew 权限问题警告
-  compinit -d ~/.cache/zsh/compdump
-fi
+source "$HOME/.zsh/config/completion.zsh"
+source "$HOME/.zsh/config/history.zsh"
 
-# =================================
-#     2. 载入用户自己的配置
-# =================================
-[[ -f ~/.zsh/secret.env ]]        && source ~/.zsh/secret.env
-
-# 功能的配置、别名与函数统一在各自模块；aliases.zsh/env.sh 仅作兼容入口
-# 从 ~/.zsh/functions 批量载入函数
-# 先选择 Emacs 键位，避免覆盖后面 fzf 注册的 Tab / Ctrl+R。
-bindkey -e
-for func_file in ~/.zsh/functions/*.zsh; do
-  [[ -f "$func_file" ]] && source "$func_file"
+# 函数先加载，别名随后加载，避免别名展开影响函数定义。
+for module in "$HOME"/.zsh/functions/*.zsh(N); do
+  source "$module" || print -u2 -- "[zsh] 加载失败：$module"
 done
+unset module
+source "$HOME/.zsh/aliases.zsh"
 
-# =================================
-#     3. ESC 相关行为修复 (关键)
-# =================================
-# 禁用 autosuggestions 的 ESC fallback
-export ZSH_AUTOSUGGEST_USE_FALLBACK=false
+source "$HOME/.zsh/config/keybindings.zsh"
+source "$HOME/.zsh/config/fzf.zsh"
+source "$HOME/.zsh/config/integrations.zsh"
 
-# =================================
-#     4. 插件加载顺序（正确顺序）
-# =================================
-if [[ $(uname -m) == "arm64" ]]; then
-    # Apple Silicon (M1/M2) - Homebrew is in /opt/homebrew
-    export ZSH_AUTOSUGGESTIONS_PATH="/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-    export ZSH_SYNTAX_HIGHLIGHTING_PATH="/opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-else
-    # Intel - Homebrew is in /usr/local
-    export ZSH_AUTOSUGGESTIONS_PATH="/usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
-    export ZSH_SYNTAX_HIGHLIGHTING_PATH="/usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
-fi
-source $ZSH_AUTOSUGGESTIONS_PATH
-source $ZSH_SYNTAX_HIGHLIGHTING_PATH
-
-# 强制光标为闪烁竖线（beam）
-precmd() {
-  printf '\e[5 q'
-}
-
-
-# 1. ctrl+ee 编辑长命令 2. ctrl+_ 撤销误操作 3. alias -s json="jless"
-autoload -Uz edit-command-line
-zle -N edit-command-line
-bindkey '^e^e' edit-command-line
-
-typeset -U path PATH
-path=(
-  /opt/homebrew/bin
-  /opt/homebrew/sbin
-  $path
-)
-
-# =================================
-#     5. Starship 初始化
-# =================================
-# Starship 无冲突初始化
-eval "$(starship init zsh)"
+# 新机器默认不启用本机代理，避免代理服务尚未安装时断网。
+[[ ${ZSH_AUTO_PROXY:-0} == 1 ]] && proxy_enable
+true

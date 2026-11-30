@@ -122,6 +122,8 @@ brew "nmap"
 brew "node"
 # Manage multiple Node.js versions
 brew "nvm"
+# Python runtime for configuration installers and terminal helpers
+brew "python"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Framework for managing multi-language pre-commit hooks

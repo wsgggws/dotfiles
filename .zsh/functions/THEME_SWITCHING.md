@@ -70,7 +70,7 @@ LuZhu、QingShan、HuangPao、Catppuccin 和 Dracula 的插件配置始终保留
 运行 `switch_all_theme <主题>` 时：
 
 1. macOS 上执行 `~/.config/alfred/themes/switch-theme.sh --check <外观>`，先预检 Alfred 文件。
-2. 指定 `--refresh` 时先重建 bat/delta 共用缓存，失败即返回；更新六份终端配置，`source ~/.zsh/functions/fzf.zsh` 刷新当前 shell 的 fzf 配色；tmux 配色变化或指定 `--refresh` 且服务存在时执行 `tmux source-file ~/.tmux.conf`，再通知同一 tmux 服务下各 session、window 和分屏中的已注册 zsh 重载 fzf。
+2. 指定 `--refresh` 时先重建 bat/delta 共用缓存，失败即返回；更新六份终端配置，`source ~/.zsh/config/fzf.zsh` 刷新当前 shell 的 fzf 配色；tmux 配色变化或指定 `--refresh` 且服务存在时执行 `tmux source-file ~/.tmux.conf`，再通知同一 tmux 服务下各 session、window 和分屏中的已注册 zsh 重载 fzf。
 3. macOS 上执行 `~/.config/alfred/themes/switch-theme.sh <外观>`，同步 Alfred 的实际主题。
 
 Alfred 脚本作为独立进程执行。tmux 窗口选择器由 `Prefix + s` 调用 `~/.config/tmux/scripts/window-picker.zsh`，再读取当前 `~/.config/fzf/theme.sh`。主题切换不启动选择器；已开的弹窗关闭重开后使用新配色。
@@ -85,7 +85,7 @@ Alfred 脚本作为独立进程执行。tmux 窗口选择器由 `Prefix + s` 调
 - bat、delta 下次运行时读取新配置；仅切换主题不需要重建 bat 缓存。
 - `Prefix + s` 的窗口选择器读取共享 fzf 主题文件，关闭重开后读取新色板。
 
-首次安装或修改 `~/.config/bat/themes/*.tmTheme` 后才需要执行 `bat cache --build`。
+首次安装、bat 升级或修改 `~/.config/bat/themes/*.tmTheme` 后需要执行 `bat cache --build`；`macsync` 自动重建，man 分页器遇到旧缓存也会自动修复。
 
 需要手动重载完整 zsh 配置时，可以运行 `tmux_exec_all_win src`。该函数在
 `~/.zsh/functions/tmux-commands.zsh` 中维护；更新后当前 shell 先执行一次

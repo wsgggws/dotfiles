@@ -2,7 +2,7 @@
 # Switch the themes already installed in this account.
 # --refresh reloads installed theme data without installing from a repository.
 _alltheme_reload_shell() {
-  source "${ALLTHEME_HOME:-$HOME}/.zsh/functions/fzf.zsh"
+  source "${ALLTHEME_HOME:-$HOME}/.zsh/config/fzf.zsh"
 }
 
 _alltheme_sync_tmux_shells() {

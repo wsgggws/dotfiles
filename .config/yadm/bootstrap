@@ -1,0 +1,3 @@
+#!/bin/bash
+# yadm clone --bootstrap / yadm bootstrap 的标准入口；避免递归更新仓库。
+exec /bin/bash "$HOME/.config/yadm/install.sh" --no-sync
