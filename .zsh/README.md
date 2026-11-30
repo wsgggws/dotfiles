@@ -12,7 +12,7 @@
 
 1. 定位或安装原生 Homebrew 和 yadm。
 2. 从 `wsgggws/dotfiles` 恢复配置；已有同名文件保持原样并报告差异。
-3. 按 `~/.config/brew/Brewfile` 逐项安装工具和应用，单项失败不影响后面的安装。
+3. 按 `~/.config/brew/Brewfile` 逐项安装工具和应用，并安装 yadm 提交前检查；单项失败不影响后面的安装。
 4. 检出独立的 Neovim、oh-my-tmux、LuZhu、QingShan、HuangPao 仓库，建立 tmux 入口。
 5. 准备 Miniconda、重建本机 bat 缓存、检查 zsh 初始化。
 6. 汇总未完成步骤与日志位置，并提示需要手动恢复的内容。
@@ -46,6 +46,7 @@ Homebrew 首次安装需要 Command Line Tools 和管理员权限，缺少时安
 | fzf、zoxide、Starship 和 zsh 插件初始化 | `.zsh/config/integrations.zsh` |
 | man 分页器及 bat 缓存兼容修复 | `.zsh/bin/man-pager` |
 | 同步安装流程、yadm 标准入口 | `.config/yadm/install.sh`、`.config/yadm/bootstrap` |
+| yadm 提交前检查及安装入口 | `.config/yadm/pre-commit-config.yaml`、`.config/yadm/checks.py`、`.config/yadm/install-pre-commit.sh` |
 | Homebrew 安装清单与逐项安装器 | `.config/brew/Brewfile`、`.config/brew/brewsync.sh` |
 | 项目登记及路径 / Conda / tmux 路由 | `.zsh/scripts/projects.sh` |
 
@@ -111,3 +112,24 @@ python3 -m unittest discover -s ~/.zsh/fzf -p 'test_fzf_completion.py'
 安装测试使用临时 HOME 和伪工具，覆盖两种架构的流程、重复执行和失败后继续。
 分页器测试隔离 bat 缓存，覆盖真实不兼容缓存的重建与重建失败后的纯文本回退。
 不在测试中安装软件、执行工作部署、切换当前主题或覆盖本机配置。
+
+## 提交前检查
+
+`macsync` 和 `yadm bootstrap` 在补装工具后安装本仓库的 `pre-commit` hook。
+已有机器可直接安装，也可以手动对全部追踪文件运行检查：
+
+```bash
+bash ~/.config/yadm/install-pre-commit.sh
+yadm enter pre-commit run --all-files --config .config/yadm/pre-commit-config.yaml
+```
+
+以后 `yadm commit` 自动检查 Git 暂存区快照：
+
+- 拒绝未合并的索引，以及全部追踪文本文件中的合并冲突标记（包括 diff3 标记）。
+- 对提交文件运行 zsh/bash/sh 语法检查；项目共用脚本同时检查 bash 和 zsh。
+- 检查 Python、JSON、plist 和 Alfred 外观文件的语法。
+
+检查仅读取暂存内容并解析语法，不执行配置文件中的命令，不自动修改或暂存文件。
+二进制文件和符号链接目标不作为文本扫描；不读取未追踪的密钥或本机覆盖文件。
+hook 仅安装到 yadm 仓库，已有 hook 由 pre-commit 保留；不设置全局 Git hooksPath。
+配置以带字段名的 YAML 维护，检查实现只使用 Python 标准库及本机 shell，运行不下载依赖。

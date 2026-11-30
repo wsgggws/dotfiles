@@ -78,6 +78,7 @@ esac
                 (self.home / '.tmux.conf').unlink(missing_ok=True)
                 self.executable(self.home / 'miniconda3/bin/conda', 'exit 0\n')
                 self.executable(self.home / '.config/brew/brewsync.sh', 'exit 0\n')
+                self.executable(self.home / '.config/yadm/install-pre-commit.sh', 'echo install-hooks >> "$TEST_LOG"\n')
                 self.executable(self.bin / 'bat', 'echo cache >> "$TEST_LOG"\n')
                 self.executable(self.home / '.zsh/bin/man-pager', 'cat\n')
                 (self.home / '.zshrc').write_text('''
@@ -91,6 +92,7 @@ export MANPAGER="$HOME/.zsh/bin/man-pager"
                     self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
                 self.assertTrue((self.home / '.tmux.conf').is_symlink())
                 self.assertNotIn('unexpected-brew-install', self.log.read_text())
+                self.assertIn('install-hooks', self.log.read_text())
 
     def test_brewsync_does_not_stop_on_one_package_or_invalid_line(self):
         manifest = self.home / 'Brewfile'

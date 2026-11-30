@@ -152,6 +152,7 @@ if [[ "$SYNC_FILES" == 1 ]]; then
   run_step '同步 dotfiles（保留已有文件）' sync_dotfiles
 fi
 run_step '逐项补装 Brewfile 中的工具与应用' install_packages
+run_step '安装 yadm 提交前检查' /bin/bash "$HOME/.config/yadm/install-pre-commit.sh"
 run_step '准备 Neovim 独立配置' clone_if_missing \
   https://github.com/wsgggws/nvim.git "$HOME/.config/nvim"
 run_step '准备 oh-my-tmux 主配置' clone_if_missing \

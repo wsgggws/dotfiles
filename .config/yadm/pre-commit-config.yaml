@@ -1,0 +1,14 @@
+repos:
+  - repo: local
+    hooks:
+      - id: dotfiles-merge-conflicts
+        name: Check all tracked files for merge conflicts
+        entry: python3 .config/yadm/checks.py conflicts
+        language: system
+        always_run: true
+        pass_filenames: false
+      - id: dotfiles-syntax
+        name: Check staged shell, Python, JSON and plist syntax
+        entry: python3 .config/yadm/checks.py syntax
+        language: system
+        types: [file]
