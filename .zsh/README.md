@@ -41,6 +41,8 @@ Homebrew 首次安装需要 Command Line Tools 和管理员权限，缺少时安
 | 补全初始化与缓存 | `.zsh/config/completion.zsh` |
 | 编辑命令行快捷键、光标 hook | `.zsh/config/keybindings.zsh` |
 | fzf 的动态选项、颜色与预览 | `.zsh/config/fzf.zsh` |
+| fzf 按命令选择候选与预览 | `.zsh/functions/fzf.zsh` |
+| 编辑器 fzf 候选的文本检测与过滤规则 | `.zsh/scripts/fzf_editor_files.py` |
 | fzf、zoxide、Starship 和 zsh 插件初始化 | `.zsh/config/integrations.zsh` |
 | man 分页器及 bat 缓存兼容修复 | `.zsh/bin/man-pager` |
 | 同步安装流程、yadm 标准入口 | `.config/yadm/install.sh`、`.config/yadm/bootstrap` |

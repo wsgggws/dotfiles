@@ -27,7 +27,8 @@ export FZF_CTRL_R_OPTS="
   --color header:italic
   --header 'Press CTRL-Y to copy command into clipboard'"
 
-# 用 fzf 内置遍历，Esc 时同步取消，避免外部 fd 管道在 HOME 扫描时阻塞。
+# 常规补全用 fzf 内置遍历；编辑器补全由 functions/fzf.zsh 设置文本候选命令，
+# 交给 fzf 自行启动和取消，避免外部管道在 HOME 扫描时阻塞 Esc。
 # 清理已有 shell 中的旧生成器；文件补全仍只显示文件，并包含隐藏文件。
 unfunction _fzf_compgen_path _fzf_compgen_dir 2>/dev/null
 export FZF_COMPLETION_PATH_OPTS='--walker=file,hidden,follow --walker-skip=.git,node_modules,.cache,.Trash'
