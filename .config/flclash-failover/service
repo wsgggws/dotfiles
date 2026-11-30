@@ -1,0 +1,72 @@
+#!/bin/sh
+set -eu
+
+label=local.flclash-failover
+domain="gui/$(/usr/bin/id -u)"
+job="$domain/$label"
+config_dir="$HOME/.config/flclash-failover"
+agent_dir="$HOME/Library/LaunchAgents"
+source_plist="$config_dir/$label.plist"
+installed_plist="$agent_dir/$label.plist"
+log_file="$HOME/Library/Logs/flclash-failover.log"
+
+is_loaded() {
+  /bin/launchctl print "$job" >/dev/null 2>&1
+}
+
+start_agent() {
+  if is_loaded; then
+    return
+  fi
+  if [ ! -f "$installed_plist" ]; then
+    printf '请先运行 %s install。\n' "$0" >&2
+    return 1
+  fi
+  /bin/launchctl bootstrap "$domain" "$installed_plist"
+}
+
+stop_agent() {
+  if is_loaded; then
+    /bin/launchctl bootout "$job"
+  fi
+}
+
+install_agent() {
+  /usr/bin/ruby -c "$config_dir/flclash-failover.rb" >/dev/null
+  /usr/bin/plutil -lint "$source_plist" >/dev/null
+  /bin/mkdir -p "$agent_dir" "$HOME/Library/Logs"
+
+  if ! /usr/bin/cmp -s "$source_plist" "$installed_plist"; then
+    temporary_plist=$(/usr/bin/mktemp "$agent_dir/.$label.XXXXXX")
+    trap '/bin/rm -f "$temporary_plist"' EXIT
+    /usr/bin/install -m 644 "$source_plist" "$temporary_plist"
+    /bin/mv -f "$temporary_plist" "$installed_plist"
+    stop_agent
+    trap - EXIT
+  fi
+  start_agent
+}
+
+case "${1:-}" in
+  install) install_agent ;;
+  start) start_agent ;;
+  stop) stop_agent ;;
+  restart)
+    if is_loaded; then
+      /bin/launchctl kickstart -k "$job"
+    else
+      start_agent
+    fi
+    ;;
+  status) /bin/launchctl print "$job" ;;
+  logs) /usr/bin/tail -n 20 "$log_file" ;;
+  follow) /usr/bin/tail -n 20 -F "$log_file" ;;
+  uninstall)
+    stop_agent
+    /bin/rm -f "$installed_plist"
+    ;;
+  *)
+    printf '用法：%s {install|start|stop|restart|status|logs|follow|uninstall}\n' "$0" >&2
+    exit 2
+    ;;
+esac

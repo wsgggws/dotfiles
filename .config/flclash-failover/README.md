@@ -4,45 +4,34 @@
 
 ## 安装
 
-1. 在已配置 yadm 的 Mac 上，等包含本目录的提交同步到远端后，运行 `yadm pull --ff-only`，文件会出现在 `~/.config/flclash-failover/`。当前电脑已有本目录时，直接执行下一步。
-2. 启动 FlClash。在「代理 → 节点选择」里选择一个具体节点作为起点。脚本适用于配置中直接列出节点的 `select` 策略组。
-3. 用 macOS 自带的 Ruby 预览一次。预览只检测并打印结果。
+在其他已配置 yadm 的 Mac 上，等提交同步到远端后，先运行 `yadm pull --ff-only`。然后在 macOS 图形会话的终端运行以下命令，一次完成安装和启动。
+
+```sh
+"$HOME/.config/flclash-failover/service" install
+```
+
+启动 FlClash，在「代理 → 节点选择」里选一个具体节点作为起点。脚本适用于配置中直接列出节点的 `select` 策略组。可以用 macOS 自带的 Ruby 做一次只读预览。
 
 ```sh
 /usr/bin/ruby "$HOME/.config/flclash-failover/flclash-failover.rb"
 ```
 
-## 后台启动
+## 后台管理
 
 已安装的 LaunchAgent 在登录 macOS 后自动运行。控制器离线时每 5 秒重试连接，日志在进入等待时记录一次。FlClash 上线后每 120 秒开始一轮检测，每轮结果都会写入日志。检测超过 120 秒时，下一轮等当前轮完成。终端可以关闭。
 
-首次安装时，在终端运行以下命令。已安装的电脑可跳过。
+命令都通过同一个 yadm 管理的脚本运行。
 
 ```sh
-mkdir -p "$HOME/Library/LaunchAgents" "$HOME/Library/Logs"
-install -m 644 "$HOME/.config/flclash-failover/local.flclash-failover.plist" \
-  "$HOME/Library/LaunchAgents/local.flclash-failover.plist"
-launchctl bootstrap "gui/$(id -u)" "$HOME/Library/LaunchAgents/local.flclash-failover.plist"
+"$HOME/.config/flclash-failover/service" status     # 查看后台服务状态
+"$HOME/.config/flclash-failover/service" logs       # 看最近 20 行日志
+"$HOME/.config/flclash-failover/service" follow     # 实时追踪日志，按 Ctrl+C 退出
+"$HOME/.config/flclash-failover/service" stop       # 暂停到下次启动或登录
+"$HOME/.config/flclash-failover/service" start      # 启动已安装的服务
+"$HOME/.config/flclash-failover/service" restart    # 重新启动服务
 ```
 
-查看运行状态和日志。
-
-```sh
-launchctl print "gui/$(id -u)/local.flclash-failover"
-tail -n 20 "$HOME/Library/Logs/flclash-failover.log"
-```
-
-临时暂停后台监控。当前登录会话内可用上面的 `launchctl bootstrap` 命令恢复，重新登录也会恢复。
-
-```sh
-launchctl bootout "gui/$(id -u)/local.flclash-failover"
-```
-
-通过 yadm 更新脚本后，可用以下命令立即重新载入。如果更新的是 plist，请先暂停，覆盖 `~/Library/LaunchAgents/` 里的副本，然后重新加载。
-
-```sh
-launchctl kickstart -k "gui/$(id -u)/local.flclash-failover"
-```
+通过 yadm 更新 Ruby 脚本后，运行 `restart` 让当前服务载入新版本。更新 LaunchAgent 配置后，重跑 `install` 即可更新并载入。
 
 ## 前台使用
 
@@ -63,10 +52,10 @@ launchctl kickstart -k "gui/$(id -u)/local.flclash-failover"
 
 ## 卸载
 
-前台运行时按 `Ctrl+C`。后台运行时先执行上面的 `launchctl bootout`，然后移除 LaunchAgent 的安装副本。
+前台运行时按 `Ctrl+C`。以下命令停止后台服务并移除 LaunchAgent 的安装副本，保留 yadm 文件和日志。
 
 ```sh
-rm -f "$HOME/Library/LaunchAgents/local.flclash-failover.plist"
+"$HOME/.config/flclash-failover/service" uninstall
 ```
 
 若还要从本机和 yadm 仓库移除脚本、说明和 LaunchAgent 配置，执行以下命令。
