@@ -10,7 +10,7 @@
 "$HOME/.config/flclash-failover/service" install
 ```
 
-启动 FlClash，在「代理 → 节点选择」里选一个具体节点作为起点。脚本适用于配置中直接列出节点的 `select` 策略组。可以用 macOS 自带的 Ruby 做一次只读预览。
+启动 FlClash 后，脚本会检测「代理 → 节点选择」当前实际使用的节点。「自动选择」也可以作为起点。可以用 macOS 自带的 Ruby 做一次只读预览。
 
 ```sh
 /usr/bin/ruby "$HOME/.config/flclash-failover/flclash-failover.rb"
@@ -48,7 +48,7 @@
 
 地区按节点名称识别。检测地址为 `https://www.gstatic.com/generate_204`。如需调整组名、间隔、延迟阈值、地区优先范围或检测地址，可以修改脚本顶部的常量，然后重新启动监控。
 
-如果脚本提示选择具体节点，请在 FlClash 中确认「节点选择」当前指向一个节点。FlClash 重载配置时可能恢复应用保存的选择，脚本在下一轮读取实际生效的节点。
+FlClash 重载配置时可能恢复应用保存的选择，脚本在下一轮读取实际生效的节点。
 
 ## 卸载
 

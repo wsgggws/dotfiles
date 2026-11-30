@@ -115,8 +115,7 @@ def controller(config)
   [controller_http(host, port.to_i), secret]
 end
 
-def active_node(http, secret)
-  name = GROUP
+def active_node(http, secret, name = GROUP)
   visited = []
   loop do
     raise "策略组循环引用" if visited.include?(name)
@@ -156,7 +155,8 @@ def check(config, apply, refresh: false, region: nil)
   concrete_nodes = config.fetch("proxies", []).map { |proxy| proxy.fetch("name") }
   nodes = group.fetch("all") & concrete_nodes
   nodes.reject! { |node| node.match?(/\A(?:剩余流量|套餐到期|到期时间)[：:]/) }
-  current = group.fetch("now")
+  selected = group.fetch("now")
+  current = selected
   if refresh
     region_name, region_pattern = REGIONS.fetch(region) if region
     nodes.select! { |node| region_pattern.match?(node) } if region_pattern
@@ -173,7 +173,8 @@ def check(config, apply, refresh: false, region: nil)
 
     return apply_selection(http, secret, path, current, replacement, latency_change)
   end
-  return "请在「节点选择」中选一个具体节点作为起点" unless nodes.include?(current)
+  current = active_node(http, secret, selected) unless nodes.include?(selected)
+  return "「节点选择」当前没有可测速的代理节点" unless concrete_nodes.include?(current)
 
   current_delay = measure_delay(http, secret, current)
   if current_delay && current_delay <= MAX_LATENCY_MS
@@ -191,12 +192,15 @@ def check(config, apply, refresh: false, region: nil)
   latency_change = "（#{delay_label(current_delay)} → #{delay_label(replacement_delay)}）"
   return "预览结果，建议切到 #{replacement}#{latency_change}" unless apply
 
-  apply_selection(http, secret, path, current, replacement, latency_change)
+  apply_selection(http, secret, path, current, replacement, latency_change, selected: selected)
 end
 
-def apply_selection(http, secret, path, current, replacement, latency_change)
+def apply_selection(http, secret, path, current, replacement, latency_change, selected: current)
   latest = read_group(http, secret, path)
-  return "策略组已更新，下轮重新检测" unless latest["now"] == current && latest["all"].include?(replacement)
+  return "策略组已更新，下轮重新检测" unless latest["now"] == selected && latest["all"].include?(replacement)
+  if current != selected && active_node(http, secret, selected) != current
+    return "策略组已更新，下轮重新检测"
+  end
 
   response = request(http, secret, Net::HTTP::Put, path, { name: replacement })
   raise "切换失败，HTTP #{response.code}" unless response.is_a?(Net::HTTPSuccess)
