@@ -1,0 +1,4 @@
+# 为五笔反查编译雾凇拼音词典及拼音棱镜，不启用独立拼音方案。
+patch:
+  translator/dictionary: wubi86_lookup
+  translator/prism: wubi86_lookup

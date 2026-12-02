@@ -1,0 +1,204 @@
+# 由 manage_vocabulary.py build 生成；请编辑 professional.json。
+---
+name: wubi86_personal_pinyin
+version: "1"
+sort: by_weight
+use_preset_vocabulary: false
+...
+云原生	yun yuan sheng	1000000
+微服务	wei fu wu	1000000
+服务端	fu wu duan	1000000
+客户端	ke hu duan	1000000
+前端	qian duan	1000000
+后端	hou duan	1000000
+全栈	quan zhan	1000000
+代码审查	dai ma shen cha	1000000
+代码重构	dai ma chong gou	1000000
+代码仓库	dai ma cang ku	1000000
+代码生成	dai ma sheng cheng	1000000
+版本控制	ban ben kong zhi	1000000
+版本回退	ban ben hui tui	1000000
+合并请求	he bing qing qiu	1000000
+拉取请求	la qu qing qiu	1000000
+合并冲突	he bing chong tu	1000000
+功能分支	gong neng fen zhi	1000000
+工作流	gong zuo liu	1000000
+工作区	gong zuo qu	1000000
+依赖注入	yi lai zhu ru	1000000
+依赖管理	yi lai guan li	1000000
+单元测试	dan yuan ce shi	1000000
+集成测试	ji cheng ce shi	1000000
+端到端测试	duan dao duan ce shi	1000000
+回归测试	hui gui ce shi	1000000
+测试覆盖率	ce shi fu gai lv	1000000
+类型检查	lei xing jian cha	1000000
+类型推断	lei xing tui duan	1000000
+静态分析	jing tai fen xi	1000000
+语法检查	yu fa jian cha	1000000
+异步任务	yi bu ren wu	1000000
+线程池	xian cheng chi	1000000
+连接池	lian jie chi	1000000
+协程	xie cheng	1000000
+并发控制	bing fa kong zhi	1000000
+竞态条件	jing tai tiao jian	1000000
+事件驱动	shi jian qu dong	1000000
+消息队列	xiao xi dui lie	1000000
+消息积压	xiao xi ji ya	1000000
+死信队列	si xin dui lie	1000000
+幂等	mi deng	1000000
+幂等性	mi deng xing	1000000
+幂等键	mi deng jian	1000000
+重试机制	chong shi ji zhi	1000000
+指数退避	zhi shu tui bi	1000000
+超时重试	chao shi chong shi	1000000
+熔断	rong duan	1000000
+限流	xian liu	1000000
+降级	jiang ji	1000000
+链路追踪	lian lu zhui zong	1000000
+可观测性	ke guan ce xing	1000000
+结构化日志	jie gou hua ri zhi	1000000
+序列化	xu lie hua	1000000
+反序列化	fan xu lie hua	1000000
+环境变量	huan jing bian liang	1000000
+配置中心	pei zhi zhong xin	1000000
+服务发现	fu wu fa xian	1000000
+服务注册	fu wu zhu ce	1000000
+负载均衡	fu zai jun heng	1000000
+反向代理	fan xiang dai li	1000000
+接口文档	jie kou wen dang	1000000
+接口鉴权	jie kou jian quan	1000000
+分页查询	fen ye cha xun	1000000
+游标分页	you biao fen ye	1000000
+容器化	rong qi hua	1000000
+容器编排	rong qi bian pai	1000000
+命名空间	ming ming kong jian	1000000
+集群节点	ji qun jie dian	1000000
+滚动更新	gun dong geng xin	1000000
+灰度发布	hui du fa bu	1000000
+蓝绿发布	lan lv fa bu	1000000
+金丝雀发布	jin si que fa bu	1000000
+持续集成	chi xu ji cheng	1000000
+持续交付	chi xu jiao fu	1000000
+持续部署	chi xu bu shu	1000000
+自动扩容	zi dong kuo rong	1000000
+弹性伸缩	tan xing shen suo	1000000
+健康检查	jian kang jian cha	1000000
+存活探针	cun huo tan zhen	1000000
+就绪探针	jiu xu tan zhen	1000000
+启动探针	qi dong tan zhen	1000000
+镜像仓库	jing xiang cang ku	1000000
+镜像拉取	jing xiang la qu	1000000
+资源配额	zi yuan pei e	1000000
+资源限制	zi yuan xian zhi	1000000
+持久卷	chi jiu juan	1000000
+存储类	cun chu lei	1000000
+配置映射	pei zhi ying she	1000000
+回滚	hui gun	1000000
+故障排查	gu zhang pai cha	1000000
+故障恢复	gu zhang hui fu	1000000
+故障转移	gu zhang zhuan yi	1000000
+日志采集	ri zhi cai ji	1000000
+日志检索	ri zhi jian suo	1000000
+告警规则	gao jing gui ze	1000000
+告警阈值	gao jing yu zhi	1000000
+监控指标	jian kong zhi biao	1000000
+性能瓶颈	xing neng ping jing	1000000
+内存泄漏	nei cun xie lou	1000000
+端口转发	duan kou zhuan fa	1000000
+证书续期	zheng shu xu qi	1000000
+域名解析	yu ming jie xi	1000000
+反向解析	fan xiang jie xi	1000000
+代理配置	dai li pei zhi	1000000
+跳板机	tiao ban ji	1000000
+堡垒机	bao lei ji	1000000
+慢查询	man cha xun	1000000
+执行计划	zhi xing ji hua	1000000
+联合索引	lian he suo yin	1000000
+覆盖索引	fu gai suo yin	1000000
+索引下推	suo yin xia tui	1000000
+分库分表	fen ku fen biao	1000000
+读写分离	du xie fen li	1000000
+主从复制	zhu cong fu zhi	1000000
+数据迁移	shu ju qian yi	1000000
+数据脱敏	shu ju tuo min	1000000
+数据一致性	shu ju yi zhi xing	1000000
+最终一致性	zui zhong yi zhi xing	1000000
+事务隔离	shi wu ge li	1000000
+乐观锁	le guan suo	1000000
+悲观锁	bei guan suo	1000000
+分布式锁	fen bu shi suo	1000000
+缓存穿透	huan cun chuan tou	1000000
+缓存击穿	huan cun ji chuan	1000000
+缓存雪崩	huan cun xue beng	1000000
+缓存预热	huan cun yu re	1000000
+布隆过滤器	bu long guo lv qi	1000000
+访问令牌	fang wen ling pai	1000000
+刷新令牌	shua xin ling pai	1000000
+令牌	ling pai	1000000
+令牌桶	ling pai tong	1000000
+鉴权	jian quan	1000000
+权限校验	quan xian jiao yan	1000000
+签名校验	qian ming jiao yan	1000000
+请求签名	qing qiu qian ming	1000000
+密钥轮换	mi yao lun huan	1000000
+最小权限	zui xiao quan xian	1000000
+只读查询	zhi du cha xun	1000000
+审计日志	shen ji ri zhi	1000000
+敏感信息	min gan xin xi	1000000
+参数化查询	can shu hua cha xun	1000000
+区块链	qu kuai lian	1000000
+智能合约	zhi neng he yue	1000000
+合约地址	he yue di zhi	1000000
+合约调用	he yue diao yong	1000000
+链上	lian shang	1000000
+链下	lian xia	1000000
+跨链	kua lian	1000000
+主网	zhu wang	1000000
+测试网	ce shi wang	1000000
+私钥	si yao	1000000
+公钥	gong yao	1000000
+助记词	zhu ji ci	1000000
+多签钱包	duo qian qian bao	1000000
+冷钱包	leng qian bao	1000000
+热钱包	re qian bao	1000000
+去中心化	qu zhong xin hua	1000000
+交易哈希	jiao yi ha xi	1000000
+交易确认	jiao yi que ren	1000000
+交易回执	jiao yi hui zhi	1000000
+区块高度	qu kuai gao du	1000000
+节点同步	jie dian tong bu	1000000
+链上数据	lian shang shu ju	1000000
+充值回调	chong zhi hui diao	1000000
+提现审核	ti xian shen he	1000000
+订单状态	ding dan zhuang tai	1000000
+对账	dui zhang	1000000
+补单	bu dan	1000000
+风控	feng kong	1000000
+白名单	bai ming dan	1000000
+黑名单	hei ming dan	1000000
+大模型	da mo xing	1000000
+语言模型	yu yan mo xing	1000000
+多模态	duo mo tai	1000000
+提示词	ti shi ci	1000000
+系统提示词	xi tong ti shi ci	1000000
+上下文窗口	shang xia wen chuang kou	1000000
+上下文压缩	shang xia wen ya suo	1000000
+上下文缓存	shang xia wen huan cun	1000000
+向量数据库	xiang liang shu ju ku	1000000
+向量检索	xiang liang jian suo	1000000
+检索增强	jian suo zeng qiang	1000000
+嵌入模型	qian ru mo xing	1000000
+推理模型	tui li mo xing	1000000
+工具调用	gong ju diao yong	1000000
+函数调用	han shu diao yong	1000000
+智能体	zhi neng ti	1000000
+微调	wei tiao	1000000
+流式输出	liu shi shu chu	1000000
+结构化输出	jie gou hua shu chu	1000000
+模糊搜索	mo hu sou suo	1000000
+命令补全	ming ling bu quan	1000000
+剪贴板	jian tie ban	1000000
+片段展开	pian duan zhan kai	1000000
+主题切换	zhu ti qie huan	1000000
+五笔反查	wu bi fan cha	1000000
+重码	chong ma	1000000

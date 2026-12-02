@@ -1,0 +1,10 @@
+{
+  "repository": "https://github.com/iDvel/rime-ice",
+  "revision": "927e1cf1d3eeb9bf4be85e3f684dba4dd485b6f6",
+  "sha256": {
+    "cn_dicts/8105.dict.yaml": "1f9a42b91dea6982baee2551981780271aeffd78876662b9c9f324e56b37b120",
+    "cn_dicts/base.dict.yaml": "c1f07daa4680a437a04169211e4a80b19923fd61cff322753d3ee98a7e1bffc8",
+    "cn_dicts/ext.dict.yaml": "f713d82f5a3c38bf955fef631353c6bd08c3e1ae6674d7db0c4f286480d760a1",
+    "licenses/rime-ice-LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+  }
+}

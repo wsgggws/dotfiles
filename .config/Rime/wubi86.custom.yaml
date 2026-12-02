@@ -1,5 +1,14 @@
 # 五笔 86 的个人习惯；保留上游码表与方案文件。
 patch:
+  # 独立扩展词典；继续使用原来的 wubi86 学习数据库。
+  translator/dictionary: wubi86_extended
+  translator/user_dict: wubi86
+  translator/prism: wubi86
+  reverse_lookup/dictionary: wubi86_lookup
+  reverse_lookup/prism: wubi86_lookup
+  # 合并多个词库后的同文候选只显示一次。
+  engine/filters:
+    - uniquifier
   # 英文邮箱使用系统 ABC；避免五笔编码 + @ 滞留预编辑。
   recognizer/patterns/email: ""
   # 进入鼠须管时默认五笔中文，系统 Fn 负责切换 ABC。

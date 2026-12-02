@@ -16,7 +16,7 @@ yadm 只跟踪 `~/.config/Rime` 下的配置、原始码表和脚本。`~/Librar
 
 ## 新电脑安装
 
-要求 macOS 13 或更新版本，并能访问 GitHub。脚本使用系统自带工具，无需 Homebrew、Xcode 或管理员密码。
+要求 macOS 13 或更新版本、Python 3，并能访问 GitHub。安装和部署不需要管理员密码或 Xcode；Python 3 用于校验和生成个人词库，可通过 `brew install python` 安装。
 
 1. 安装 yadm，并从自己的 dotfiles 仓库恢复配置：
 
@@ -25,7 +25,7 @@ yadm 只跟踪 `~/.config/Rime` 下的配置、原始码表和脚本。`~/Librar
    yadm clone <你的-dotfiles-仓库地址>
    ```
 
-   此处使用 Homebrew 安装 yadm；已经安装 yadm 时跳过第一条命令。鼠须管安装本身不依赖 Homebrew。
+   此处使用 Homebrew 安装 yadm；已经安装 yadm 时跳过第一条命令。确认 `python3 --version` 可用，缺少时执行 `brew install python`。鼠须管程序安装本身不依赖 Homebrew。
 
 2. 执行：
 
@@ -72,7 +72,49 @@ launchctl kickstart "gui/$(id -u)/com.apple.TextInputSwitcher"
 
 鼠须管内置自动检查更新功能，也可主动在菜单中检查；是否自动检查可受本机更新偏好设置影响。发布没有固定周期，例如 1.0.3 发布于 2025-01-23，1.1.0 和 1.1.1 发布于 2026-01-11，1.1.2 发布于 2026-01-13。一般按程序提示更新，或在 macOS 升级、出现兼容性问题时检查即可，无需频繁运行安装脚本。发布记录见 https://github.com/rime/squirrel/releases 。
 
-程序更新与五笔码表更新分开处理：应用更新会保留本目录中的个人配置；此处随 yadm 保存的五笔码表不会自动跟随应用更新。`deploy.sh` 只编译本地配置，不下载程序或新码表。应用升级后如需重新加载配置，可再运行 `deploy.sh`。
+程序更新与五笔码表更新分开处理：应用更新会保留本目录中的个人配置；此处随 yadm 保存的五笔码表不会自动跟随应用更新。`deploy.sh` 会离线校验雾凇快照、生成个人词典并编译本地配置，不下载程序或新码表。应用升级后如需重新加载配置，可再运行 `deploy.sh`。
+
+## 专业词与增强拼音反查
+
+普通输入仍为纯五笔 86，`z` + 拼音才使用拼音词库。个人词汇集中维护在 `professional.json`，按开发架构、运维发布、数据安全、区块链业务及人工智能工具分组。每个词只需填写逐字全拼（空格分隔、ü 写作 v）；该文件及生成词典都由 yadm 追踪。不使用独立 TSV 配置。
+
+五笔词码按原始 `wubi86.dict.yaml` 的完整单字码生成：两字各取前两码，三字取前两字首码和末字前两码，四字及以上取前三字与末字首码。普通新增词权重为 1，避免主动抢占原有静态高频首选。`translator/user_dict` 显式保留 `wubi86`，继续使用原来的个人学习数据库。
+
+为保持唯一候选自动上屏和原有补全首选，可能破坏这些行为的词先不加入普通五笔，仍全部加入 `z` 反查。`protected_codes` 记录真实引擎发现、但仅靠原始码表计数看不出的唯一候选或补全首选，例如 `tetl` → 航务、`slk` → 枷。字符集过滤会排除部分生僻字，补全顺序也不只取决于权重，因此维护时还需运行原生引擎测试。学习词库只保留在本机，不纳入 yadm、不在这些检查中读取。
+
+反查使用固定版本的雾凇 `8105` 字表、`base` 基础词库及 `ext` 扩展词库，保留袖珍拼音作为补充。没有启用腾讯大词库、拼音混输或整句组句；内置 `uniquifier` 合并重复候选。能够在五笔词典中找到的词会显示五笔编码；仅供拼音反查的暂缓词、新词可能没有词级五笔注释，可逐字反查。暂缓清单见 `VOCABULARY_REPORT.md`。
+
+日常添加词汇：
+
+```bash
+# 编辑 ~/.config/Rime/professional.json 后：
+python3 ~/.config/Rime/manage_vocabulary.py build
+python3 ~/.config/Rime/manage_vocabulary.py report
+python3 -m unittest discover -s ~/.config/Rime/tests -v
+~/.config/Rime/deploy.sh
+yadm add ~/.config/Rime
+```
+
+反馈重码时记录「输入编码、想要的词、实际首选、是否影响自动上屏」。例如查看 `tetl`：
+
+```bash
+python3 ~/.config/Rime/manage_vocabulary.py report tetl
+```
+
+如确认接受某个暂缓词带来的自动上屏变化，将该词加入 `professional.json` 的 `allow_auto_select_changes`；如需另设四码，则使用 `code_overrides`。例外只针对指定词，不会批量放开其他重码。修改后重新生成、检查及部署。保留现有首选还是提高个人词优先级，应按实际使用反馈决定；本次没有批量提升权重。
+
+雾凇更新与部署分开，必须显式指定完整提交 SHA：
+
+```bash
+git ls-remote https://github.com/iDvel/rime-ice.git refs/heads/main
+python3 ~/.config/Rime/manage_vocabulary.py update-ice --revision <完整提交SHA>
+python3 ~/.config/Rime/manage_vocabulary.py build
+python3 -m unittest discover -s ~/.config/Rime/tests -v
+~/.config/Rime/deploy.sh
+yadm add ~/.config/Rime
+```
+
+`ice.lock.json` 记录来源、固定提交及每个文件的 SHA-256；词库快照和许可证一起纳入 yadm，新电脑恢复后无需再下载词库。更新时保留上游词库头部的来源说明。个人词生成检查只需要 Python 标准库，原生测试使用已安装鼠须管的 librime，在临时目录编译基线与扩展方案，不接触真实输入会话或本机学习数据。
 
 ## 简洁使用说明
 
@@ -183,7 +225,15 @@ KeyboardHolder 负责在应用启动、激活时选择实际系统输入源，�
 | `squirrel.custom.yaml` | 清除旧应用内部英文规则，保留浏览器兼容设置、候选横排及字号 |
 | `install.sh` | 安装与注册鼠须管、链接配置并部署 |
 | `wubi86.*.yaml` | 官方五笔 86 方案和码表 |
-| `pinyin_simp.*.yaml` | 仅供 `z` 键拼音查字及五笔编码反查，不作为单独可切换方案出现 |
+| `pinyin_simp.schema.yaml`、`pinyin_simp.dict.yaml` | 原始袖珍拼音方案和码表，作为反查兼容基线 |
+| `pinyin_simp.custom.yaml`、`wubi86_lookup.dict.yaml` | 为 `z` 反查编译增强词典与拼音棱镜，不增加可切换方案 |
+| `professional.json` | 唯一的个人专业词编辑入口，含拼音、人工编码覆盖及唯一候选保护项 |
+| `manage_vocabulary.py` | 个人词生成、重码报告、快照校验及显式雾凇更新 |
+| `wubi86_extended.dict.yaml` | 组合原始五笔码表与个人专业词，保留上游编码规则 |
+| `wubi86_personal.dict.yaml`、`wubi86_personal_pinyin.dict.yaml` | 自动生成的五笔与拼音词条，不直接编辑 |
+| `VOCABULARY_REPORT.md` | 已接入五笔、暂缓接入及原有词的检查报告 |
+| `cn_dicts/`、`ice.lock.json` | 雾凇词库的固定版本快照与校验信息 |
+| `tests/` | 生成、重码保护、快照及原生输入行为检查 |
 
 修改配置后执行：
 
@@ -204,4 +254,5 @@ yadm add ~/.config/Rime
 - 鼠须管：https://github.com/rime/squirrel/releases/tag/1.1.2
 - 五笔方案和码表：https://github.com/rime/rime-wubi ，提交 `152a0d3f3efe40cae216d1e3b338242446848d07`。
 - 拼音反查依赖：https://github.com/rime/rime-pinyin-simp ，提交 `0c6861ef7420ee780270ca6d993d18d4101049d0`。
+- 增强拼音词库：https://github.com/iDvel/rime-ice ，确切版本及 SHA-256 见 `ice.lock.json`；GPL-3.0 许可证随 yadm 保存于 `licenses/rime-ice-LICENSE`，词库各自的原始来源保留在文件头部。
 - 本机上游许可证保存在 `licenses/`，这两个许可证文件由 `.gitignore` 排除，不随 yadm 恢复；通用配置、符号和笔画反查依赖使用鼠须管应用自带的 `Contents/SharedSupport`。

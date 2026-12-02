@@ -1,0 +1,13 @@
+# 只供 z 拼音反查；不把拼音候选混入普通五笔输入。
+---
+name: wubi86_lookup
+version: "1"
+sort: by_weight
+use_preset_vocabulary: false
+import_tables:
+  - wubi86_personal_pinyin
+  - cn_dicts/8105
+  - cn_dicts/base
+  - cn_dicts/ext
+  - pinyin_simp
+...
