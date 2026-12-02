@@ -41,3 +41,28 @@ macOS 的辅助功能等隐私权限由系统管理，升级后如提示未授�
 单独允许 Alfred 6；不复制或改写系统权限数据库。
 
 官方迁移说明：https://www.alfredapp.com/help/getting-started/migration/
+
+## 回车只复制、不粘贴
+
+先检查 `Features → Clipboard History → Advanced → Auto-paste on return`。
+它控制剪贴板历史的回车动作，与单个 workflow 的 Copy to Clipboard 输出设置独立。
+
+2026-12-02 排查确认：该开关已启用，但系统里遗留的 Alfred 授权记录失效，
+表现为辅助功能开关显示开启，Alfred 仍提示缺少权限，回车仅更新剪贴板。
+通过系统设置移除失效条目、重新添加 `/Applications/Alfred 6.app` 并授权，
+随后重启 Alfred、重新确认自动粘贴开关，用户已验证回车可直接输入。
+授权修改可能需要 Touch ID，应由本机用户确认；不改写 TCC 数据库。
+
+类似受影响的功能包括片段自动展开、workflow 模拟按键和选中文本操作。
+本次同时核对了当前本机标识目录、主快捷键、剪贴板及片段设置、9 个 workflow
+的 shell 脚本语法和系统解释器路径，没有发现过时 Alfred 5 路径或缺失解释器。
+这些配置检查不能替代每个 workflow 的完整交互测试。
+
+Pretty JSON、GitHub Repos、Localport 的 5 个剪贴板输出节点原配置均为仅复制，
+不会跟随历史查看器的自动粘贴开关；保留原行为。
+原有片段中 1405 条设置了 `dontautoexpand`，8 条允许自动展开；在查看器中选取
+和自动键入展开是两个独立功能，不因修复剪贴板而批量启用自动展开。
+诊断用的临时片段已清理。
+
+官方说明：[剪贴板行为](https://www.alfredapp.com/help/features/clipboard/)、
+[权限失效与重新授权](https://www.alfredapp.com/help/getting-started/permissions/#regrant)。
