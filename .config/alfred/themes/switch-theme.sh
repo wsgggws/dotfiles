@@ -29,13 +29,30 @@ case "${theme_choice:l}" in
 esac
 
 alfred_preferences=${ALFRED_PREFERENCES:-}
+local_hash=''
 if [[ -z "$alfred_preferences" ]]; then
-  sync_folder=$(/usr/bin/defaults read com.runningwithcrayons.Alfred-Preferences syncfolder 2>/dev/null) || sync_folder=''
-  alfred_preferences="${sync_folder:-$HOME/Library/Application Support/Alfred}/Alfred.alfredpreferences"
+  # Alfred 6 records the active bundle and this Mac's identity in prefs.json.
+  # The local identity can change during an upgrade; old identities may remain.
+  routing_file="$HOME/Library/Application Support/Alfred/prefs.json"
+  if [[ -r "$routing_file" ]]; then
+    alfred_preferences=$(/usr/bin/plutil -extract current raw -o - "$routing_file") || exit 1
+    local_hash=$(/usr/bin/plutil -extract localhash raw -o - "$routing_file") || exit 1
+    [[ -n "$alfred_preferences" && -n "$local_hash" && "$local_hash" != *[^[:xdigit:]]* ]] || {
+      print -u2 'Invalid Alfred preference routing in prefs.json.'
+      exit 1
+    }
+  else
+    sync_folder=$(/usr/bin/defaults read com.runningwithcrayons.Alfred-Preferences syncfolder 2>/dev/null) || sync_folder=''
+    alfred_preferences="${sync_folder:-$HOME/Library/Application Support/Alfred}/Alfred.alfredpreferences"
+  fi
 fi
 appearance_prefs=${ALFRED_APPEARANCE_PREFS:-}
 if [[ -z "$appearance_prefs" ]]; then
-  appearance_files=("$alfred_preferences"/preferences/local/*/appearance/prefs.plist(N))
+  if [[ -n "$local_hash" ]]; then
+    appearance_files=("$alfred_preferences/preferences/local/$local_hash/appearance/prefs.plist"(N))
+  else
+    appearance_files=("$alfred_preferences"/preferences/local/*/appearance/prefs.plist(N))
+  fi
   if (( ${#appearance_files} != 1 )); then
     print -u2 'Cannot uniquely locate appearance/prefs.plist; set ALFRED_APPEARANCE_PREFS.'
     exit 1
