@@ -3,12 +3,16 @@ tap "dail8859/notepadnext", trusted: true
 tap "daipeihust/tap", trusted: true
 tap "dufu1991/tap", trusted: { casks: ["foldgit"] }
 tap "farion1231/ccswitch", trusted: true
+tap "kadaliao/tap"
+tap "mattt/tap"
+tap "mg-chao/tap"
 tap "pot-app/tap", trusted: true
 tap "retlehs/tap", trusted: true
 tap "roversx/tap", "https://github.com/RoversX/homebrew-tap"
 tap "sjzar/tap", trusted: true
 tap "tw93/tap", trusted: true
 tap "universal-ctags/universal-ctags", trusted: true
+tap "woodti/tap"
 tap "wsgggws/restflow", "https://github.com/wsgggws/RestFlow.git"
 # Universal Command-Line Interface for Alibaba Cloud
 brew "aliyun-cli"
@@ -18,8 +22,6 @@ brew "aom"
 brew "asciidoctor"
 # Bourne-Again SHell, a UNIX command interpreter
 brew "bash"
-# C library of Git core methods that is re-entrant and linkable
-brew "libgit2"
 # Clone of cat(1) with syntax highlighting and Git integration
 brew "bat"
 # GNU binary tools for native development
@@ -44,6 +46,8 @@ brew "docker"
 brew "docker-compose"
 # Text processing system for reStructuredText
 brew "docutils"
+# C library of Git core methods that is re-entrant and linkable
+brew "libgit2"
 # Modern, maintained replacement for ls
 brew "eza"
 # Simple, fast and user-friendly alternative to find
@@ -122,8 +126,6 @@ brew "nmap"
 brew "node"
 # Manage multiple Node.js versions
 brew "nvm"
-# Python runtime for configuration installers and terminal helpers
-brew "python"
 # PDF rendering library (based on the xpdf-3.0 code base)
 brew "poppler"
 # Framework for managing multi-language pre-commit hooks
@@ -186,12 +188,15 @@ brew "zsh-completions"
 brew "zsh-syntax-highlighting"
 # CLI app to manage your Apple Notes and Apple reminders
 brew "antoniorodr/memo/memo"
+# Exclude folders from Spotlight indexing on macOS
+brew "mattt/tap/mdexclude", trusted: true
 # Configuration manager for Claude Code, Codex, Gemini CLI, OpenCode and OpenClaw
 cask "farion1231/ccswitch/cc-switch"
 # Terminal-based AI coding assistant
 cask "claude-code"
 # OpenAI's coding agent that runs in your terminal
 cask "codex"
+# Monospaced coding font with CJK glyphs and Nerd Fonts icons
 cask "font-maple-mono-nf-cn"
 # File archiver
 cask "keka"

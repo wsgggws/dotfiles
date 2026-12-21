@@ -20,3 +20,5 @@ source "$HOME/.zsh/config/integrations.zsh"
 # 新机器默认不启用本机代理，避免代理服务尚未安装时断网。
 [[ ${ZSH_AUTO_PROXY:-0} == 1 ]] && proxy_enable
 true
+
+export PATH="$HOME/.local/bin:$PATH"
