@@ -2,6 +2,11 @@
 # 新 Mac：安装鼠须管，链接 yadm 配置并部署五笔 86。
 set -euo pipefail
 
+# 鼠须管安装包固定版本。放在脚本顶部，避免从不同系统复制脚本时
+# 变量赋值行混入不可见字符，导致 set -u 下读取到未定义变量。
+readonly SQUIRREL_VERSION='1.1.2'
+readonly SQUIRREL_SHA256='614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287'
+
 if [[ "${1:-}" == '--help' ]]; then
   echo '用法：~/.config/Rime/install.sh'
   echo '安装当前用户的鼠须管，创建 ~/Library/Rime 链接并部署五笔 86。'
@@ -35,17 +40,15 @@ if [[ -x "$HOME/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel" ]]; 
 elif [[ -x '/Library/Input Methods/Squirrel.app/Contents/MacOS/Squirrel' ]]; then
   squirrel_app='/Library/Input Methods/Squirrel.app'
 else
-  squirrel_version='1.1.2'
-  squirrel_sha256='614746013212937623d5bbab9901e9c43d1ec937aa32307d6b6092a05e308287'
   install_tmp="$(mktemp -d "${TMPDIR:-/tmp}/rime-install.XXXXXX")"
   trap 'rm -rf "$install_tmp"' EXIT
-  pkg="$install_tmp/Squirrel-$squirrel_version.pkg"
-  echo "下载官方鼠须管 $squirrel_version……"
+  pkg="$install_tmp/Squirrel-$SQUIRREL_VERSION.pkg"
+  echo "下载官方鼠须管 $SQUIRREL_VERSION……"
   curl --fail --location --retry 3 --connect-timeout 20 \
-    "https://github.com/rime/squirrel/releases/download/$squirrel_version/Squirrel-$squirrel_version.pkg" \
+    "https://github.com/rime/squirrel/releases/download/$SQUIRREL_VERSION/Squirrel-$SQUIRREL_VERSION.pkg" \
     --output "$pkg"
   downloaded_sha256="$(shasum -a 256 "$pkg")"
-  if [[ "${downloaded_sha256%% *}" != "$squirrel_sha256" ]]; then
+  if [[ "${downloaded_sha256%% *}" != "$SQUIRREL_SHA256" ]]; then
     echo '安装包 SHA-256 校验失败，已停止安装。' >&2
     exit 1
   fi

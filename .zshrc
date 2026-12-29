@@ -25,3 +25,5 @@ export PATH="$HOME/.local/bin:$PATH"
 
 # Mole shell completion
 if output="$(mole completion zsh 2>/dev/null)"; then eval "$output"; fi
+
+source /opt/homebrew/etc/profile.d/wezterm.sh
