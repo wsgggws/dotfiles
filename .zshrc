@@ -22,3 +22,6 @@ source "$HOME/.zsh/config/integrations.zsh"
 true
 
 export PATH="$HOME/.local/bin:$PATH"
+
+# Mole shell completion
+if output="$(mole completion zsh 2>/dev/null)"; then eval "$output"; fi
