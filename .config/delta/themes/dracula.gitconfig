@@ -1,0 +1,18 @@
+[delta "dracula"]
+    dark = true
+    light = false
+    syntax-theme = Dracula
+    minus-style = syntax "#3c2632"
+    minus-emph-style = syntax bold "#7a3045"
+    plus-style = syntax "#243b32"
+    plus-emph-style = syntax bold "#245f45"
+    file-style = bold "#8be9fd"
+    file-decoration-style = "#6272a4" ul
+    hunk-header-style = syntax file line-number
+    hunk-header-decoration-style = "#6272a4" box
+    zero-style = syntax "#282a36"
+    line-numbers-left-style = "#6272a4" "#282a36"
+    line-numbers-right-style = "#6272a4" "#282a36"
+    line-numbers-zero-style = "#6272a4" "#282a36"
+    line-numbers-minus-style = "#ff5555" "#3c2632"
+    line-numbers-plus-style = "#50fa7b" "#243b32"

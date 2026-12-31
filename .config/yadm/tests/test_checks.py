@@ -85,18 +85,21 @@ class CommitChecks(unittest.TestCase):
 
     def test_syntax_checks_staged_shell_python_json_and_plist(self):
         for name, bad in [('bad.zsh', 'if true; then\n'), ('bad.py', 'def broken(\n'),
+                          ('bad.rb', 'def broken(\n'), ('bad.toml', '[broken\n'),
                           ('bad.json', '{broken'), ('bad.plist', '<plist><dict>')]:
             path = self.stage(name, bad)
             path.write_text('working copy is different\n')
         result = self.run_check('syntax')
         self.assertEqual(result.returncode, 1, result.stdout)
-        for name in ('bad.zsh', 'bad.py', 'bad.json', 'bad.plist'):
+        for name in ('bad.zsh', 'bad.py', 'bad.rb', 'bad.toml', 'bad.json', 'bad.plist'):
             self.assertIn(name, result.stderr)
 
     def test_shell_checks_parse_without_executing_commands(self):
         sentinel = self.root / 'must-not-exist'
         self.stage('valid.zsh', f'touch "{sentinel}"\n')
         self.stage('valid.py', 'raise RuntimeError("must not execute")\n')
+        self.stage('valid.rb', f'File.write("{sentinel}", "nope")\n')
+        self.stage('valid.toml', 'key = "value"\n')
         result = self.run_check('syntax')
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertFalse(sentinel.exists())

@@ -13,6 +13,7 @@ fi
 if [[ -n ${HOMEBREW_PREFIX:-} ]]; then
   path=("$HOMEBREW_PREFIX/bin" "$HOMEBREW_PREFIX/sbin" $path)
 fi
+path=("$HOME/.local/bin" $path)
 
 # 通用环境变量。机器专属覆盖放 local.env；凭据放 secret.env。
 export EDITOR=nvim

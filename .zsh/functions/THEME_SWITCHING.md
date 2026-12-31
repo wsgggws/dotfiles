@@ -40,10 +40,10 @@ switch_all_theme catppuccin  # Mocha
 | --- | --- | --- |
 | Neovim / nvimdiff | `~/.config/nvim/lua/plugins/colorschema.lua` | 只切换 `colorscheme` 名称 |
 | WezTerm | `~/.wezterm.lua` | 只切换 `config.color_scheme` 名称 |
-| tmux 状态栏、选区和弹窗 | `~/.tmux.conf.local` | 启用目标配色，注释其余四套 |
-| fzf 和文件预览 | `~/.config/fzf/theme.sh` | 切换共享配色和 bat 预览主题 |
-| bat | `~/.config/bat/config` | 切换 `--theme` |
-| Git diff / delta | `~/.gitconfig` | 切换 `[delta]` 中的配色和明暗模式 |
+| tmux 状态栏、选区和弹窗 | `~/.tmux.conf.local` + `~/.config/tmux/themes/` | `source-file` 切换 `<主题>.oh-my-tmux.conf` 与 `<主题>.popup.conf` |
+| fzf 和文件预览 | `~/.config/fzf/theme.sh` + `~/.config/fzf/themes/` | `source` 切换对应主题文件 |
+| bat | `~/.config/bat/config` | 切换单行 `--theme="..."` |
+| Git diff / delta | `~/.gitconfig` + `~/.config/delta/themes/` | `[include]` 引入全部主题，在 `[delta]` 中切换 `features = <主题>` |
 | Alfred | `~/.config/alfred/themes/` | 绿珠、青山、黄袍选择各自外观，其他主题选择 Alfred Modern Dark Large |
 | slides / Markdown PPT | `~/github/slides-md-ppt/*_theme.json` | 文稿指定 JSON，命令保留文稿内容 |
 
@@ -110,7 +110,7 @@ session、window 和分屏，同一个 pane 只处理一次，只向前台为 zs
 - 六份终端配置由同一个 Perl 进程处理，只写入发生变化的文件；普通重复切换相同主题不会触发 WezTerm 配置重载或 tmux 重载；`--refresh` 主动重载两者并重建 bat/delta 缓存。Alfred 偏好文件相同时仍通过原生 `set theme` 校准运行中的应用，通常无需重启。
 - 每次都刷新当前终端的 fzf；配置发生变化或指定 `--refresh` 时，向同一 tmux 服务下已注册的其他 zsh 发送重载通知。普通重复切换不遍历其他 pane。
 - 普通切换不运行插件安装、清理或 bat 缓存构建；`--refresh` 仅刷新已安装数据，不读取主题仓库。切换速度主要取决于 tmux 主配置重载。
-- 修改配色时保留五套主题的标题、空行分隔和注释选项；脚本按标题识别配色块，空行结束该块。
+- 修改配色时直接编辑 `~/.config/{delta,fzf,tmux}/themes/` 下对应的独立主题文件；主配置只维护当前激活项选择。
 - 如果 tmux 重载失败，可执行 `tmux source-file ~/.tmux.conf` 重试。
 
 ## 更新本机配色文件
@@ -128,12 +128,12 @@ switch_all_theme luzhu --refresh
 更新青山文件时，从任意目录运行本机安装器（Python 3.10+）：
 
 ```sh
-python3.14 ~/.zsh/scripts/install_qingshan.py ~/github/QingShan.nvim --integrate --dry-run
-python3.14 ~/.zsh/scripts/install_qingshan.py ~/github/QingShan.nvim --integrate
+python3 ~/.zsh/scripts/install_qingshan.py ~/github/QingShan.nvim --integrate --dry-run
+python3 ~/.zsh/scripts/install_qingshan.py ~/github/QingShan.nvim --integrate
 switch_all_theme qingshan --refresh
 ```
 
-`--integrate` 同步本账户已有的六份终端配置中的青山配色块，保留活动主题。该工具只安装配色数据与更新选择项；切换函数、Alfred 自动化和 tmux 选择器在各自目录直接维护。
+`--integrate` 会安装主题资产（含 `~/.config/tmux/themes/<主题>.popup.conf`）、确保 Neovim 插件与 `.gitconfig` 的 `[include]` 条目就绪，并保留当前活动主题。该工具只安装配色数据与更新选择项；切换函数、Alfred 自动化和 tmux 选择器在各自目录直接维护。
 
 已有文件备份在 `~/.config/qingshan/backups/<批次>/`，`manifest.json` 记录原路径。失败时回滚已写文件，保留符号链接。恢复时按清单将备份写回原路径，多批次按时间逆序恢复。安装完成后运行 `switch_all_theme qingshan --refresh`，同步当前 shell、WezTerm、tmux、bat/delta 和 Alfred；已打开的选择器关闭重开。
 
@@ -150,9 +150,9 @@ source ~/.zsh/functions/switch_all_theme.zsh
 以下测试使用临时账户、独立 tmux socket 和替代应用命令，不更新真实 Alfred 或日常配置：
 
 ```sh
-python3.14 -m unittest discover -s ~/.zsh/tests -p 'test_*.py' -v
-python3.14 -m unittest discover -s ~/.config/alfred/themes/tests -p 'test_*.py' -v
-python3.14 -m unittest discover -s ~/.config/tmux/tests -p 'test_*.py' -v
+python3 -m unittest discover -s ~/.zsh/tests -p 'test_*.py' -v
+python3 -m unittest discover -s ~/.config/alfred/themes/tests -p 'test_*.py' -v
+python3 -m unittest discover -s ~/.config/tmux/tests -p 'test_*.py' -v
 zsh -n ~/.zsh/functions/switch_all_theme.zsh ~/.config/alfred/themes/switch-theme.sh
 zsh -n ~/.config/tmux/scripts/*.zsh
 ```

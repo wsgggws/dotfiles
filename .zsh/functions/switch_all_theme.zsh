@@ -83,13 +83,24 @@ switch_all_theme() {
   for file in "${files[@]}"; do
     [[ -f "$file" && -w "$file" ]] || { printf '配置不可写: %s\n' "$file" >&2; return 1; }
   done
+
+  local -a theme_assets=(
+    "$theme_home/.config/fzf/themes/$choice.sh"
+    "$theme_home/.config/delta/themes/$choice.gitconfig"
+    "$theme_home/.config/tmux/themes/$choice.oh-my-tmux.conf"
+    "$theme_home/.config/tmux/themes/$choice.popup.conf"
+  )
   if [[ "$choice" == luzhu || "$choice" == qingshan ]]; then
     local display=QingShan
     [[ "$choice" == luzhu ]] && display=LuZhu
-    for file in "$theme_home/.config/wezterm/colors/$display.toml" "$theme_home/.config/bat/themes/$display.tmTheme"; do
-      [[ -f "$file" ]] || { printf '缺少主题文件，请先安装对应配色: %s\n' "$file" >&2; return 1; }
-    done
+    theme_assets+=(
+      "$theme_home/.config/wezterm/colors/$display.toml"
+      "$theme_home/.config/bat/themes/$display.tmTheme"
+    )
   fi
+  for file in "${theme_assets[@]}"; do
+    [[ -f "$file" ]] || { printf '缺少主题文件，请先安装对应配色: %s\n' "$file" >&2; return 1; }
+  done
 
   # Rebuild before changing selectors; keep cache diagnostics on stderr.
   if (( refresh )); then
@@ -100,28 +111,40 @@ switch_all_theme() {
     use strict;
     use warnings;
     my $want = shift @ARGV;
+    my %bat_name = (
+      luzhu => "LuZhu", qingshan => "QingShan", huangpao => "HuangPao",
+      dracula => "Dracula", catppuccin => "Catppuccin Mocha",
+    );
+    my %wez_name = (
+      luzhu => "LuZhu", qingshan => "QingShan", huangpao => "HuangPao",
+      dracula => "Dracula (Official)", catppuccin => "Catppuccin Mocha",
+    );
     my @pending;
     for my $file (@ARGV) {
       open my $fh, "<", $file or die "$file: $!\n";
       my @lines = <$fh>;
       close $fh;
       my $original = join "", @lines;
-      my $block;
+      my $in_delta = 0;
       for (@lines) {
-        if (/^([ \t]*)(?:-- )?((?:colorscheme|config\.color_scheme) = "(luzhu|LuZhu|qingshan|QingShan|huangpao|dracula|catppuccin|HuangPao|Dracula \(Official\)|Catppuccin Mocha)".*)/) {
-          my ($indent, $line, $name) = ($1, $2, lc $3);
-          $name =~ s/ .*//;
-          $_ = $indent . ($name eq $want ? "" : "-- ") . $line . "\n";
-        }
-        if (/^([ \t]*# (?:Original )?(LuZhu|QingShan|HuangPao|Catppuccin Mocha|Dracula)(?: palette| configuration)?)(?: \([^)]*\))?[ \t]*$/) {
-          my $header = $1;
-          $block = lc $2;
-          $block =~ s/ .*//;
-          $_ = $header . ($block eq $want ? " (active)\n" : " (inactive)\n");
-        } elsif (/^\s*$/) {
-          undef $block;
-        } elsif (defined $block && /^([ \t]*)(?:# ?)?((?:[A-Za-z_][\w-]*\s*=|--theme="(?:LuZhu|QingShan|HuangPao|Dracula|Catppuccin Mocha)"|set -g popup-(?:border-)?style ).*)/) {
-          $_ = $1 . ($block eq $want ? "" : "# ") . $2 . "\n";
+        if ($file =~ m{/colorschema\.lua$}) {
+          if (/^([ \t]*)(?:-- )?(colorscheme = "(luzhu|qingshan|huangpao|dracula|catppuccin)".*)/) {
+            $_ = $1 . ($3 eq $want ? "" : "-- ") . $2 . "\n";
+          }
+        } elsif ($file =~ m{/\.wezterm\.lua$}) {
+          s/^([ \t]*config\.color_scheme\s*=\s*)"[^"]*"/$1"$wez_name{$want}"/;
+        } elsif ($file =~ m{/bat/config$}) {
+          s/^(--theme=)"[^"]*"/$1"$bat_name{$want}"/;
+        } elsif ($file =~ m{/fzf/theme\.sh$}) {
+          s{(\.config/fzf/themes/)[a-z0-9_-]+(\.sh)}{$1$want$2};
+        } elsif ($file =~ m{/\.tmux\.conf\.local$}) {
+          s{(\.config/tmux/themes/)[a-z0-9_-]+(\.(?:oh-my-tmux|popup)\.conf)}{$1$want$2};
+        } elsif ($file =~ m{/\.gitconfig$}) {
+          if (/^\[([^\]]+)\]/) {
+            $in_delta = ($1 eq "delta");
+          } elsif ($in_delta && /^([ \t]*features\s*=\s*)\S+(.*)$/) {
+            $_ = "$1$want$2\n";
+          }
         }
       }
       my $updated = join "", @lines;

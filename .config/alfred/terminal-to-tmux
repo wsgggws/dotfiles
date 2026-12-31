@@ -1,11 +1,16 @@
 #!/bin/bash
 set -euo pipefail
 
+export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
+
 session=${ALFRED_TMUX_SESSION:-S0}
 window_name=${ALFRED_TMUX_WINDOW:-deploy}
-tmux=/opt/homebrew/bin/tmux
-wezterm=/opt/homebrew/bin/wezterm
+tmux=${TMUX_BIN:-$(command -v tmux || true)}
+wezterm=${WEZTERM_BIN:-$(command -v wezterm || true)}
 command=${1-}
+
+[[ -x "$tmux" ]] || { echo "tmux not found in PATH" >&2; exit 1; }
+[[ -x "$wezterm" ]] || { echo "wezterm not found in PATH" >&2; exit 1; }
 
 if ! "$tmux" has-session -t "=$session" 2>/dev/null; then
   echo "tmux session not found: $session" >&2

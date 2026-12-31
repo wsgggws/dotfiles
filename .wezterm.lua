@@ -11,10 +11,7 @@ config.color_scheme_dirs = { wezterm.home_dir .. "/.config/wezterm/colors" }
 for _, name in ipairs({ "QingShan", "HuangPao" }) do
 	wezterm.add_to_config_reload_watch_list(config.color_scheme_dirs[1] .. "/" .. name .. ".toml")
 end
--- config.color_scheme = "Catppuccin Mocha"
--- config.color_scheme = "Dracula (Official)"
--- config.color_scheme = "HuangPao"
--- config.color_scheme = "QingShan"
+-- Active theme (managed by switch_all_theme)
 config.color_scheme = "LuZhu"
 
 config.font_size = 16

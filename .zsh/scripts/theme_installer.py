@@ -29,28 +29,10 @@ class Change:
     mode: int | None = None
 
 
-def theme_block(text, title, body, before=None, indent=""):
-    """Replace one theme's block while preserving its active/inactive state."""
-    pattern = re.compile(
-        rf"^{re.escape(indent)}# {re.escape(title)} \((active|inactive)\)\n(?:[^\n]+\n)*\n?",
-        re.MULTILINE,
-    )
-    matches = list(pattern.finditer(text))
-    if len(matches) > 1:
-        raise ValueError(f"Duplicate {title} blocks")
-    state = matches[0].group(1) if matches else "inactive"
-    prefix = "" if state == "active" else "# "
-    block = indent + f"# {title} ({state})\n"
-    block += "".join(indent + prefix + line + "\n" for line in body.strip().splitlines()) + "\n"
-    if matches:
-        match = matches[0]
-        return text[: match.start()] + block + text[match.end() :]
-    if before:
-        anchor = re.search(before, text, re.MULTILINE)
-        if not anchor:
-            raise ValueError(f"Cannot locate insertion point for {title}")
-        return text[: anchor.start()] + block + text[anchor.start() :]
-    return text.rstrip() + "\n\n" + block
+RECOGNIZED_LUA_SCHEMES = {
+    "luzhu", "qingshan", "huangpao", "dracula", "catppuccin",
+    "LuZhu", "QingShan", "HuangPao", "Dracula (Official)", "Catppuccin Mocha",
+}
 
 
 def lua_selector(text, setting, value, comma=False):
@@ -58,14 +40,18 @@ def lua_selector(text, setting, value, comma=False):
         return text
     pattern = re.compile(rf'^([ \t]*){re.escape(setting)} = "([^"]+)"[^\n]*$', re.MULTILINE)
     matches = list(pattern.finditer(text))
-    if len(matches) != 1 or matches[0].group(2) not in {
-        "luzhu", "qingshan", "huangpao", "dracula", "catppuccin",
-        "LuZhu", "QingShan", "HuangPao", "Dracula (Official)", "Catppuccin Mocha",
-    }:
+    if len(matches) != 1 or matches[0].group(2) not in RECOGNIZED_LUA_SCHEMES:
         raise ValueError(f"Expected one recognized active Lua selector: {setting}")
     match = matches[0]
     addition = f'\n{match.group(1)}-- {setting} = "{value}"' + ("," if comma else "")
     return text[: match.end()] + addition + text[match.end() :]
+
+
+def validate_wezterm_selector(text):
+    pattern = re.compile(r'^[ \t]*config\.color_scheme\s*=\s*"([^"]+)"[^\n]*$', re.MULTILINE)
+    matches = list(pattern.finditer(text))
+    if len(matches) != 1 or matches[0].group(1) not in RECOGNIZED_LUA_SCHEMES:
+        raise ValueError("Expected one recognized active Lua selector: config.color_scheme")
 
 
 def managed_block(text, label, payload, after=None, comment="#"):
@@ -82,6 +68,29 @@ def managed_block(text, label, payload, after=None, comment="#"):
     return text.rstrip() + "\n\n" + block
 
 
+def ensure_delta_include(text, slug):
+    include_path = f"~/.config/delta/themes/{slug}.gitconfig"
+    if re.search(rf"^[ \t]*path\s*=\s*{re.escape(include_path)}[ \t]*$", text, re.MULTILINE):
+        return text
+    section = re.search(r"^\[include\]\n.*?(?=^\[|\Z)", text, re.MULTILINE | re.DOTALL)
+    if section:
+        body = section.group().rstrip("\n") + f"\n    path = {include_path}\n\n"
+        return text[: section.start()] + body + text[section.end() :]
+    delta_section = re.search(r"^\[delta\]\n", text, re.MULTILINE)
+    if not delta_section:
+        raise ValueError("Cannot find the existing [delta] section")
+    include_block = f"[include]\n    path = {include_path}\n\n"
+    return text[: delta_section.start()] + include_block + text[delta_section.start() :]
+
+
+def popup_config(root):
+    colors = json.loads((root / "extras/palette.json").read_text())["colors"]
+    return (
+        f"set -g popup-style 'fg={colors['fg']},bg={colors['bg_float']}'\n"
+        f"set -g popup-border-style 'fg={colors['border']},bg={colors['bg_float']}'\n"
+    )
+
+
 def integration_changes(root, theme, task_home):
     name, slug = theme.name, theme.slug
     paths = {
@@ -95,41 +104,31 @@ def integration_changes(root, theme, task_home):
     missing = [str(path) for path in paths.values() if not path.is_file()]
     if missing:
         raise ValueError("--integrate requires the existing switch_all_theme layout:\n" + "\n".join(missing))
-    contents = {key: path.read_text() for key, path in paths.items()}
-    contents["nvim"] = lua_selector(contents["nvim"], "colorscheme", slug, comma=True)
+
+    nvim = paths["nvim"].read_text()
+    nvim = lua_selector(nvim, "colorscheme", slug, comma=True)
     plugin = f'  {{ dir = {json.dumps(str(root), ensure_ascii=False)}, name = "{name}.nvim", lazy = true }},'
-    contents["nvim"] = managed_block(contents["nvim"], f"{name} plugin", plugin, after=r"^return \{\n", comment="--")
-    contents["wezterm"] = lua_selector(contents["wezterm"], "config.color_scheme", name)
+    nvim = managed_block(nvim, f"{name} plugin", plugin, after=r"^return \{\n", comment="--")
+
+    wezterm = paths["wezterm"].read_text()
+    validate_wezterm_selector(wezterm)
     if theme.watch_wezterm:
-        contents["wezterm"] = managed_block(
-            contents["wezterm"], f"{name} watch",
+        wezterm = managed_block(
+            wezterm, f"{name} watch",
             f'wezterm.add_to_config_reload_watch_list(wezterm.home_dir .. "/.config/wezterm/colors/{name}.toml")',
             after=r"^local config[^\n]*\n", comment="--",
         )
-    names = r"(?:LuZhu|QingShan|HuangPao|Catppuccin Mocha|Dracula)"
-    contents["tmux"] = theme_block(
-        contents["tmux"], f"{name} palette",
-        (root / f"extras/tmux/{slug}.oh-my-tmux.conf").read_text(),
-        before=rf"^# {names} palette \(",
-    )
-    colors = json.loads((root / "extras/palette.json").read_text())["colors"]
-    popup = (
-        f"set -g popup-style 'fg={colors['fg']},bg={colors['bg_float']}'\n"
-        f"set -g popup-border-style 'fg={colors['border']},bg={colors['bg_float']}'"
-    )
-    contents["tmux"] = theme_block(contents["tmux"], name, popup, before=rf"^# {names} \(")
-    contents["fzf"] = theme_block(contents["fzf"], name, (root / f"extras/fzf/{slug}.sh").read_text())
-    contents["bat"] = theme_block(contents["bat"], name, f'--theme="{name}"')
-    delta_section = re.search(r"^\[delta\]\n.*?(?=^\[|\Z)", contents["delta"], re.MULTILINE | re.DOTALL)
-    if not delta_section:
+
+    gitconfig = paths["delta"].read_text()
+    if not re.search(r"^\[delta\]\n", gitconfig, re.MULTILINE):
         raise ValueError("Cannot find the existing [delta] section")
-    delta_values = (root / f"extras/delta/{slug}.gitconfig").read_text().split("\n", 1)[1]
-    delta_body = "\n".join(line.strip() for line in delta_values.splitlines())
-    updated_delta = theme_block(delta_section.group(), name, delta_body, indent="    ")
-    contents["delta"] = (
-        contents["delta"][: delta_section.start()] + updated_delta + contents["delta"][delta_section.end() :]
-    )
-    return [Change(paths[key], value.encode()) for key, value in contents.items()]
+    gitconfig = ensure_delta_include(gitconfig, slug)
+
+    return [
+        Change(paths["nvim"], nvim.encode()),
+        Change(paths["wezterm"], wezterm.encode()),
+        Change(paths["delta"], gitconfig.encode()),
+    ]
 
 
 def plan(root, theme, task_home, slides_dir, integrate=False):
@@ -145,6 +144,7 @@ def plan(root, theme, task_home, slides_dir, integrate=False):
         f"extras/alfred/{slug}.plist": f".config/alfred/themes/{slug}.plist",
     }
     changes = [Change(task_home / dest, (root / source).read_bytes()) for source, dest in destinations.items()]
+    changes.append(Change(task_home / f".config/tmux/themes/{slug}.popup.conf", popup_config(root).encode()))
     if integrate:
         # Preflight every transformation before any native files are installed.
         changes.extend(integration_changes(root, theme, task_home))

@@ -85,128 +85,10 @@ tmux_conf_24b_colour=auto
 #   - tmux_conf_theme_synchronized
 tmux_conf_theme=enabled
 
-# LuZhu palette (active)
-status_line_theme="#243B2E"
-tmux_conf_theme_colour_1="#1D3229"
-tmux_conf_theme_colour_2="#56785D"
-tmux_conf_theme_colour_3="#AEC0AB"
-tmux_conf_theme_colour_4="#99CEBE"
-tmux_conf_theme_colour_5="#C5AD78"
-tmux_conf_theme_colour_6="#243B2E"
-tmux_conf_theme_colour_7="#DCE8D5"
-tmux_conf_theme_colour_8="#243B2E"
-tmux_conf_theme_colour_9="#C5AD78"
-tmux_conf_theme_colour_10="#D7C5A0"
-tmux_conf_theme_colour_11="#A8C38B"
-tmux_conf_theme_colour_12="#A6A5A2"
-tmux_conf_theme_colour_13="#AEC0AB"
-tmux_conf_theme_colour_14="#182A22"
-tmux_conf_theme_colour_15="#243B2E"
-tmux_conf_theme_colour_16="#D29580"
-tmux_conf_theme_colour_17="#99CEBE"
-tmux_conf_theme_mode_fg="#182A22"
-tmux_conf_theme_mode_bg="#99CEBE"
-
-# QingShan palette (inactive)
-# status_line_theme="#26383E"
-# tmux_conf_theme_colour_1="#203237"
-# tmux_conf_theme_colour_2="#56767C"
-# tmux_conf_theme_colour_3="#AFBFBA"
-# tmux_conf_theme_colour_4="#94C9CF"
-# tmux_conf_theme_colour_5="#CCB17E"
-# tmux_conf_theme_colour_6="#26383E"
-# tmux_conf_theme_colour_7="#DEE7DF"
-# tmux_conf_theme_colour_8="#26383E"
-# tmux_conf_theme_colour_9="#CCB17E"
-# tmux_conf_theme_colour_10="#D9BF9C"
-# tmux_conf_theme_colour_11="#AAC39A"
-# tmux_conf_theme_colour_12="#A7A6A3"
-# tmux_conf_theme_colour_13="#AFBFBA"
-# tmux_conf_theme_colour_14="#1A292D"
-# tmux_conf_theme_colour_15="#26383E"
-# tmux_conf_theme_colour_16="#D29580"
-# tmux_conf_theme_colour_17="#94C9CF"
-# tmux_conf_theme_mode_fg="#1A292D"
-# tmux_conf_theme_mode_bg="#94C9CF"
-
-# HuangPao palette (inactive)
-# status_line_theme="#cdb06a" # huangpao light
-# tmux_conf_theme_colour_1="$status_line_theme"
-# tmux_conf_theme_colour_2="#987d48"    # border
-# tmux_conf_theme_colour_3="#342f23"    # text
-# tmux_conf_theme_colour_4="#234861"    # accent blue
-# tmux_conf_theme_colour_5="#563e0a"    # yellow
-# tmux_conf_theme_colour_6="$status_line_theme"
-# tmux_conf_theme_colour_7="#252219"    # strong text
-# tmux_conf_theme_colour_8="$status_line_theme"
-# tmux_conf_theme_colour_9="#563e0a"    # yellow
-# tmux_conf_theme_colour_12="#504a37"   # muted text
-# tmux_conf_theme_colour_13="#342f23"   # text
-# tmux_conf_theme_colour_14="$status_line_theme"
-# tmux_conf_theme_colour_15="$status_line_theme"
-# tmux_conf_theme_colour_16="#7d2925"   # red
-# tmux_conf_theme_colour_17="#252219"   # strong text
-# tmux_conf_theme_mode_fg="#d4b976"
-# tmux_conf_theme_mode_bg="#252219"
-
-# Catppuccin Mocha palette (inactive)
-# status_line_theme="#1e1e2e" # catppuccin mocha
-# tmux_conf_theme_colour_1="$status_line_theme"
-# tmux_conf_theme_colour_2="#45475a"    # surface1
-# tmux_conf_theme_colour_3="#cdd6f4"    # text
-# tmux_conf_theme_colour_4="#89b4fa"    # blue
-# tmux_conf_theme_colour_5="#f9e2af"    # yellow
-# tmux_conf_theme_colour_6="$status_line_theme"
-# tmux_conf_theme_colour_7="#cdd6f4"    # text
-# tmux_conf_theme_colour_8="$status_line_theme"
-# tmux_conf_theme_colour_9="#f9e2af"    # yellow
-# tmux_conf_theme_colour_12="#a6adc8"   # subtext0
-# tmux_conf_theme_colour_13="#cdd6f4"   # text
-# tmux_conf_theme_colour_14="$status_line_theme"
-# tmux_conf_theme_colour_15="$status_line_theme"
-# tmux_conf_theme_colour_16="#f38ba8"   # red
-# tmux_conf_theme_colour_17="#cdd6f4"   # text
-# tmux_conf_theme_mode_fg="#1e1e2e"
-# tmux_conf_theme_mode_bg="#89b4fa"
-
-# Dracula palette (inactive)
-# status_line_theme="#282A36" # dracula
-# tmux_conf_theme_colour_1="$status_line_theme"
-# tmux_conf_theme_colour_2="#303030"    # gray
-# tmux_conf_theme_colour_3="#8a8a8a"    # light gray
-# tmux_conf_theme_colour_4="#00afff"    # light blue
-# tmux_conf_theme_colour_5="#ffff00"    # yellow
-# tmux_conf_theme_colour_6="$status_line_theme"
-# tmux_conf_theme_colour_7="#e4e4e4"    # white
-# tmux_conf_theme_colour_8="$status_line_theme"
-# tmux_conf_theme_colour_9="#ffff00"    # yellow
-# tmux_conf_theme_colour_12="#8a8a8a"   # light gray
-# tmux_conf_theme_colour_13="#e4e4e4"   # white
-# tmux_conf_theme_colour_14="$status_line_theme"
-# tmux_conf_theme_colour_15="$status_line_theme"
-# tmux_conf_theme_colour_16="#d70000"   # red
-# tmux_conf_theme_colour_17="#e4e4e4"   # white
-# tmux_conf_theme_mode_fg="#282A36"
-# tmux_conf_theme_mode_bg="#ffff00"
-
-# default theme (ansi)
-#tmux_conf_theme_colour_1="colour0"
-#tmux_conf_theme_colour_2="colour8"
-#tmux_conf_theme_colour_3="colour8"
-#tmux_conf_theme_colour_4="colour14"
-#tmux_conf_theme_colour_5="colour11"
-#tmux_conf_theme_colour_6="colour0"
-#tmux_conf_theme_colour_7="colour15"
-#tmux_conf_theme_colour_8="colour0"
-#tmux_conf_theme_colour_9="colour11"
-#tmux_conf_theme_colour_10="colour13"
-#tmux_conf_theme_colour_11="colour10"
-#tmux_conf_theme_colour_12="colour8"
-#tmux_conf_theme_colour_13="colour15"
-#tmux_conf_theme_colour_14="colour0"
-#tmux_conf_theme_colour_15="colour0"
-#tmux_conf_theme_colour_16="colour1"
-#tmux_conf_theme_colour_17="colour15"
+# Active theme (managed by switch_all_theme)
+source-file "$HOME/.config/tmux/themes/luzhu.oh-my-tmux.conf"
+source-file "$HOME/.config/tmux/themes/luzhu.popup.conf"
+source-file "$HOME/.config/tmux/themes/_oh-my-tmux-palette-map.conf"
 
 # window style
 tmux_conf_theme_window_fg="default"
@@ -222,22 +104,6 @@ tmux_conf_theme_highlight_focused_pane=false
 #   - fat
 tmux_conf_theme_pane_border_style=thin
 
-# pane borders colours:
-tmux_conf_theme_pane_border="$tmux_conf_theme_colour_2"
-tmux_conf_theme_pane_active_border="$tmux_conf_theme_colour_4"
-%if #{>=:#{version},3.2}
-tmux_conf_theme_pane_active_border="#{?pane_in_mode,$tmux_conf_theme_colour_9,#{?synchronize-panes,$tmux_conf_theme_colour_16,$tmux_conf_theme_colour_4}}"
-%endif
-
-# pane indicator colours (when you hit <prefix> + q)
-tmux_conf_theme_pane_indicator="$tmux_conf_theme_colour_4"
-tmux_conf_theme_pane_active_indicator="$tmux_conf_theme_colour_4"
-
-# Full-width transient messages use the theme background; status returns when they expire.
-tmux_conf_theme_message_fg="$tmux_conf_theme_colour_7"
-tmux_conf_theme_message_bg="$status_line_theme"
-tmux_conf_theme_message_attr="bold"
-
 # tmux 3.8 overlays messages on status; padding also clears the names underneath.
 %if #{>=:#{version},3.8}
 set -g message-format '#[#{?#{command_prompt},#{E:message-command-style},#{E:message-style}}]#{message}#{?command_prompt,,#{R: ,#{client_width}}}'
@@ -245,49 +111,10 @@ set -g message-format '#[#{?#{command_prompt},#{E:message-command-style},#{E:mes
 
 bind r display -d 0 "Reloading configuration..." \; run "sh -c '\"\$TMUX_PROGRAM\" \${TMUX_SOCKET:+-S \"\$TMUX_SOCKET\"} source \"\$TMUX_CONF\"'" \; display "Configuration reloaded" #!important
 
-# status line command style (<prefix> : Escape)
-tmux_conf_theme_message_command_fg="$tmux_conf_theme_colour_5"
-tmux_conf_theme_message_command_bg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_message_command_attr="bold"
-
-# window modes style
-# tmux_conf_theme_mode_fg="$tmux_conf_theme_colour_1"
-# tmux_conf_theme_mode_bg="$tmux_conf_theme_colour_5"
-# tmux_conf_theme_mode_attr="bold"
-# Mode colors are selected in the palette block above.
+# Mode colors are selected in the sourced theme palette above.
 tmux_conf_theme_mode_attr="bold"
-
-# Keep native popups consistent with the status-line palette.
-# Previous popup surface:
-# set -g popup-style 'fg=#342f23,bg=#dfc486'
-# set -g popup-border-style 'fg=#a88d58,bg=#dfc486'
-
-# LuZhu (active)
-set -g popup-style 'fg=#DCE8D5,bg=#243B2E'
-set -g popup-border-style 'fg=#56785D,bg=#243B2E'
-
-# QingShan (inactive)
-# set -g popup-style 'fg=#DEE7DF,bg=#26383E'
-# set -g popup-border-style 'fg=#56767C,bg=#26383E'
-
-# HuangPao (inactive)
-# set -g popup-style 'fg=#342f23,bg=#cdb06a'
-# set -g popup-border-style 'fg=#987d48,bg=#cdb06a'
-
-# Catppuccin Mocha (inactive)
-# set -g popup-style 'fg=#cdd6f4,bg=#1e1e2e'
-# set -g popup-border-style 'fg=#89b4fa,bg=#1e1e2e'
-
-# Dracula (inactive)
-# set -g popup-style 'fg=#e4e4e4,bg=#282A36'
-# set -g popup-border-style 'fg=#00afff,bg=#282A36'
 set -g popup-border-lines rounded
 
-
-# status line style
-tmux_conf_theme_status_fg="$tmux_conf_theme_colour_3"
-tmux_conf_theme_status_bg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_status_attr="none"
 
 # terminal title
 #   - built-in variables are:
@@ -302,56 +129,16 @@ tmux_conf_theme_status_attr="none"
 # tmux_conf_theme_terminal_title="#h ❐ #S ● #I #W"
 tmux_conf_theme_terminal_title="❐ #S ● #I #W"
 
-# window status style
-#   - built-in variables are:
-#     - #{circled_window_index}
-#     - #{circled_session_name}
-#     - #{hostname}
-#     - #{hostname_ssh}
-#     - #{hostname_full}
-#     - #{hostname_full_ssh}
-#     - #{username}
-#     - #{username_ssh}
-tmux_conf_theme_window_status_fg="$tmux_conf_theme_colour_3"
-tmux_conf_theme_window_status_bg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_window_status_attr="none"
-# tmux_conf_theme_window_status_format="#I #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
-# tmux_conf_theme_window_status_format="#{circled_window_index} #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
+# window status format
 tmux_conf_theme_window_status_format="#W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
-# tmux_conf_theme_window_status_format="#I #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,🔔,}#{?window_zoomed_flag,🔍,}"
 
-# window current status style
-#   - built-in variables are:
-#     - #{circled_window_index}
-#     - #{circled_session_name}
-#     - #{hostname}
-#     - #{hostname_ssh}
-#     - #{hostname_full}
-#     - #{hostname_full_ssh}
-#     - #{username}
-#     - #{username_ssh}
-tmux_conf_theme_window_status_current_fg="$tmux_conf_theme_colour_3"
-tmux_conf_theme_window_status_current_bg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_window_status_current_attr="bold,underscore"
-# tmux_conf_theme_window_status_current_format="#I #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
-#tmux_conf_theme_window_status_current_format="#{circled_window_index} #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
-#tmux_conf_theme_window_status_current_format="#I #W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,🔔,}#{?window_zoomed_flag,🔍,}"
+# window current status format
 tmux_conf_theme_window_status_current_format="#W#{?#{||:#{window_bell_flag},#{window_zoomed_flag}}, ,}#{?window_bell_flag,!,}#{?window_zoomed_flag,Z,}"
 
 # window activity status style
 tmux_conf_theme_window_status_activity_fg="default"
 tmux_conf_theme_window_status_activity_bg="default"
 tmux_conf_theme_window_status_activity_attr="underscore"
-
-# window bell status style
-tmux_conf_theme_window_status_bell_fg="$tmux_conf_theme_colour_5"
-tmux_conf_theme_window_status_bell_bg="default"
-tmux_conf_theme_window_status_bell_attr="blink,bold"
-
-# window last status style
-tmux_conf_theme_window_status_last_fg="$tmux_conf_theme_colour_3"
-tmux_conf_theme_window_status_last_bg="$tmux_conf_theme_colour_1"
-tmux_conf_theme_window_status_last_attr="none"
 
 # status left/right sections separators
 # tmux_conf_theme_left_separator_main=""
@@ -396,15 +183,7 @@ tmux_conf_theme_status_left=" ❐ #S |"
 # tmux_conf_theme_status_right=" #{prefix}#{mouse}#{pairing}#{synchronized}#{?battery_status,#{battery_status},}#{?battery_bar, #{battery_bar},}#{?battery_percentage, #{battery_percentage},} , %R , %d %b | #{username}#{root} | #{hostname} "
 tmux_conf_theme_status_right="#{prefix}#{mouse}#{pairing}#{synchronized} | #{pretty_pane_current_path} | 马冇空  "
 
-# status left style
-tmux_conf_theme_status_left_fg="$tmux_conf_theme_colour_13,$tmux_conf_theme_colour_7,$tmux_conf_theme_colour_8"
-tmux_conf_theme_status_left_bg="$tmux_conf_theme_colour_6,$tmux_conf_theme_colour_6,$tmux_conf_theme_colour_6"
-tmux_conf_theme_status_left_attr="bold,none,none"
-
-# status right style
-tmux_conf_theme_status_right_fg="$tmux_conf_theme_colour_12,$tmux_conf_theme_colour_13,$tmux_conf_theme_colour_14"
-tmux_conf_theme_status_right_bg="$tmux_conf_theme_colour_15,$tmux_conf_theme_colour_6,$tmux_conf_theme_colour_17"
-tmux_conf_theme_status_right_attr="none,none,bold"
+# status left/right style is mapped in ~/.config/tmux/themes/_oh-my-tmux-palette-map.conf
 
 # pairing indicator
 tmux_conf_theme_pairing="⚇"                 # U+2687
@@ -430,9 +209,7 @@ tmux_conf_theme_synchronized_fg="none"
 tmux_conf_theme_synchronized_bg="none"
 tmux_conf_theme_synchronized_attr="none"
 
-# clock style (when you hit <prefix> + t)
-# you may want to use %I:%M %p in place of %R in tmux_conf_theme_status_right
-tmux_conf_theme_clock_colour="$tmux_conf_theme_colour_4"
+# clock style (when you hit <prefix> + t); colour is mapped in _oh-my-tmux-palette-map.conf
 tmux_conf_theme_clock_style="24"
 
 

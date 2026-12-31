@@ -1,160 +1,75 @@
 [core]
-        quotepath = false
-        autocrlf = input
-        pager = delta
-        excludesfile = ~/.gitignore_global
+    quotepath = false
+    autocrlf = input
+    pager = delta
+    excludesfile = ~/.gitignore_global
 [user]
-	name = wsgggws
-	email = wsgggws@gmail.com
+    name = wsgggws
+    email = wsgggws@gmail.com
 
 [column]
-        ui = auto
+    ui = auto
 [branch]
-        sort = -committerdate
+    sort = -committerdate
 [tag]
-        sort = version:refname
+    sort = version:refname
 [init]
-        defaultBranch = main
+    defaultBranch = main
 [diff]
-        algorithm = histogram
-        colorMoved = zebra
-        colorMovedWS = allow-indentation-change
-        mnemonicPrefix = true
-        tool = nvimdiff
-	      wsErrorHighlight = all
+    algorithm = histogram
+    colorMoved = zebra
+    colorMovedWS = allow-indentation-change
+    mnemonicPrefix = true
+    tool = nvimdiff
+    wsErrorHighlight = all
 [push]
-        autoSetupRemote = true
-        followTags = true
-        useForceIfIncludes = true
+    autoSetupRemote = true
+    followTags = true
+    useForceIfIncludes = true
 [fetch]
-        prune = true
-        writeCommitGraph = true
+    prune = true
+    writeCommitGraph = true
 
 [help]
-        autocorrect = prompt
+    autocorrect = prompt
 [commit]
-        verbose = true
-	template = ~/.stCommitMsg
+    verbose = true
 [rerere]
-        enabled = true
+    enabled = true
 [rebase]
-        autoSquash = true
-        autoStash = true
-        updateRefs = true
-        missingCommitsCheck = error
+    autoSquash = true
+    autoStash = true
+    updateRefs = true
+    missingCommitsCheck = error
 
 [pull]
-        rebase = true
+    rebase = true
 
 [alias]
-        lg = log --color --graph --pretty=format:'%C(auto)%h%C(reset) -%C(bold blue)%d%C(reset) %s %C(dim white)- %an, %ar%C(reset)' --abbrev-commit
-        lgg = log --color --graph --all --pretty=format:'%C(auto)%h%C(reset) -%C(bold blue)%d%C(reset) %s %C(dim white)- %an, %ar%C(reset)' --abbrev-commit
-        lgs = log --color --graph --pretty=format:'%C(auto)%h%C(reset) %Cgreen%ad%Creset %C(bold blue)%d%C(reset) %C(bold white)%s%C(reset) %C(dim cyan)[%an]%C(reset)' --date=short
-        lol = log --graph --decorate --oneline
-        hist = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate
-	clean-branches = "!f() { current=$(git branch --show-current) || exit; test -n \"$current\" || { echo \"Not on a branch\" >&2; exit 1; }; git for-each-ref --merged=HEAD --format='%(refname:short)' refs/heads | while IFS= read -r branch; do case \"$branch\" in \"$current\"|main|master|develop|development) continue ;; esac; git branch -d -- \"$branch\"; done; }; f"
+    lg = log --color --graph --pretty=format:'%C(auto)%h%C(reset) -%C(bold blue)%d%C(reset) %s %C(dim white)- %an, %ar%C(reset)' --abbrev-commit
+    lgg = log --color --graph --all --pretty=format:'%C(auto)%h%C(reset) -%C(bold blue)%d%C(reset) %s %C(dim white)- %an, %ar%C(reset)' --abbrev-commit
+    lgs = log --color --graph --pretty=format:'%C(auto)%h%C(reset) %Cgreen%ad%Creset %C(bold blue)%d%C(reset) %C(bold white)%s%C(reset) %C(dim cyan)[%an]%C(reset)' --date=short
+    lol = log --graph --decorate --oneline
+    hist = log --pretty=format:"%C(yellow)%h%Cred%d\\ %Creset%s%Cblue\\ [%cn]" --decorate
+    clean-branches = "!f() { current=$(git branch --show-current) || exit; test -n \"$current\" || { echo \"Not on a branch\" >&2; exit 1; }; git for-each-ref --merged=HEAD --format='%(refname:short)' refs/heads | while IFS= read -r branch; do case \"$branch\" in \"$current\"|main|master|develop|development) continue ;; esac; git branch -d -- \"$branch\"; done; }; f"
 
 [interactive]
     diffFilter = delta --color-only
+
+[include]
+    path = ~/.config/delta/themes/luzhu.gitconfig
+    path = ~/.config/delta/themes/qingshan.gitconfig
+    path = ~/.config/delta/themes/huangpao.gitconfig
+    path = ~/.config/delta/themes/catppuccin.gitconfig
+    path = ~/.config/delta/themes/dracula.gitconfig
 
 [delta]
     navigate = true
     side-by-side = true
     line-numbers = true
     true-color = always
-	  wrap-max-lines = unlimited
-
-    # Original Dracula configuration (inactive)
-    # dark = true
-    # syntax-theme = Dracula
-    # minus-style = syntax "#3c2632"
-    # minus-emph-style = syntax bold "#7a3045"
-    # plus-style = syntax "#243b32"
-    # plus-emph-style = syntax bold "#245f45"
-    # file-style = bold "#8be9fd"
-    # file-decoration-style = "#6272a4" ul
-    # hunk-header-style = syntax file line-number
-    # hunk-header-decoration-style = "#6272a4" box
-    # zero-style = syntax "#282a36"
-    # line-numbers-left-style = "#6272a4" "#282a36"
-    # line-numbers-right-style = "#6272a4" "#282a36"
-    # line-numbers-zero-style = "#6272a4" "#282a36"
-    # line-numbers-minus-style = "#ff5555" "#3c2632"
-    # line-numbers-plus-style = "#50fa7b" "#243b32"
-
-    # HuangPao (inactive)
-    # light = true
-    # syntax-theme = HuangPao
-    # minus-style = syntax "#c39c87"
-    # minus-emph-style = "#252219" bold "#b88973"
-    # plus-style = syntax "#adb87f"
-    # plus-emph-style = "#252219" bold "#94aa70"
-    # file-style = bold "#234861"
-    # file-decoration-style = "#234861" ul
-    # hunk-header-style = syntax file line-number
-    # hunk-header-decoration-style = "#987d48" box
-    # zero-style = syntax "#cdb06a"
-    # line-numbers-left-style = "#987d48" "#cdb06a"
-    # line-numbers-right-style = "#987d48" "#cdb06a"
-    # line-numbers-zero-style = "#615a43" "#cdb06a"
-    # line-numbers-minus-style = "#7d2925" "#c39c87"
-    # line-numbers-plus-style = "#2d4824" "#adb87f"
-
-    # Catppuccin Mocha (inactive)
-    # dark = true
-    # syntax-theme = Catppuccin Mocha
-    # minus-style = syntax "#3a2730"
-    # minus-emph-style = syntax bold "#6d354a"
-    # plus-style = syntax "#293b35"
-    # plus-emph-style = syntax bold "#2d5c4a"
-    # file-style = bold "#89b4fa"
-    # file-decoration-style = "#585b70" ul
-    # hunk-header-style = syntax file line-number
-    # hunk-header-decoration-style = "#585b70" box
-    # zero-style = syntax "#1e1e2e"
-    # line-numbers-left-style = "#585b70" "#1e1e2e"
-    # line-numbers-right-style = "#585b70" "#1e1e2e"
-    # line-numbers-zero-style = "#a6adc8" "#1e1e2e"
-    # line-numbers-minus-style = "#f38ba8" "#3a2730"
-    # line-numbers-plus-style = "#a6e3a1" "#293b35"
-
-    # QingShan (inactive)
-    # dark = true
-    # light = false
-    # syntax-theme = QingShan
-    # minus-style = syntax "#432F2B"
-    # minus-emph-style = "#1A292D" bold "#D29580"
-    # plus-style = syntax "#2C4031"
-    # plus-emph-style = "#DEE7DF" bold "#3C5962"
-    # file-style = bold "#94C9CF"
-    # file-decoration-style = "#56767C" ul
-    # hunk-header-style = syntax file line-number
-    # hunk-header-decoration-style = "#56767C" box
-    # zero-style = syntax "#203237"
-    # line-numbers-left-style = "#A7A6A3" "#203237"
-    # line-numbers-right-style = "#A7A6A3" "#203237"
-    # line-numbers-zero-style = "#A7A6A3" "#203237"
-    # line-numbers-minus-style = "#D29580" "#432F2B"
-    # line-numbers-plus-style = "#AAC39A" "#2C4031"
-
-    # LuZhu (active)
-    dark = true
-    light = false
-    syntax-theme = LuZhu
-    minus-style = syntax "#432F2B"
-    minus-emph-style = "#182A22" bold "#D29580"
-    plus-style = syntax "#294630"
-    plus-emph-style = "#DCE8D5" bold "#41634A"
-    file-style = bold "#99CEBE"
-    file-decoration-style = "#56785D" ul
-    hunk-header-style = syntax file line-number
-    hunk-header-decoration-style = "#56785D" box
-    zero-style = syntax "#1D3229"
-    line-numbers-left-style = "#A6A5A2" "#1D3229"
-    line-numbers-right-style = "#A6A5A2" "#1D3229"
-    line-numbers-zero-style = "#A6A5A2" "#1D3229"
-    line-numbers-minus-style = "#D29580" "#432F2B"
-    line-numbers-plus-style = "#A8C38B" "#294630"
+    wrap-max-lines = unlimited
+    features = luzhu
 
 [difftool]
     prompt = false
@@ -164,9 +79,3 @@
 
 [merge]
     conflictStyle = zdiff3
-[difftool "sourcetree"]
-	cmd = opendiff \"$LOCAL\" \"$REMOTE\"
-	path = 
-[mergetool "sourcetree"]
-	cmd = /Applications/Sourcetree.app/Contents/Resources/opendiff-w.sh \"$LOCAL\" \"$REMOTE\" -ancestor \"$BASE\" -merge \"$MERGED\"
-	trustExitCode = true

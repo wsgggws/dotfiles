@@ -213,4 +213,3 @@ cask "wsgggws/restflow/restflow"
 # GPU-accelerated cross-platform terminal emulator and multiplexer
 cask "wezterm@nightly"
 npm "pm2"
-npm "trash"

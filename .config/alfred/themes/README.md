@@ -65,7 +65,7 @@ QingShan Dark Large 使用不透明黛青背景，搜索区域为浮层黛青，
 使用隔离偏好与替代应用命令验证，不操作实际 Alfred：
 
 ```sh
-python3.14 -m unittest discover -s ~/.config/alfred/themes/tests -p 'test_*.py' -v
+python3 -m unittest discover -s ~/.config/alfred/themes/tests -p 'test_*.py' -v
 zsh -n ~/.config/alfred/themes/switch-theme.sh
 ```
 

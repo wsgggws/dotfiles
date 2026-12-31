@@ -1,15 +1,5 @@
 --color=always
 
-# Original Dracula configuration (inactive)
-# --theme="Dracula"
-
-# Catppuccin Mocha (inactive)
-# --theme="Catppuccin Mocha"
-
-# HuangPao (inactive)
-# --theme="HuangPao"
-# --theme="base16"
-
 # Show line numbers, Git modifications and file header (but no grid)
 --style="numbers,changes,header"
 
@@ -19,9 +9,5 @@
 # Use italic text on the terminal (not supported on all terminals)
 --italic-text=always
 
-# QingShan (inactive)
-# --theme="QingShan"
-
-# LuZhu (active)
+# Active theme (managed by switch_all_theme)
 --theme="LuZhu"
-

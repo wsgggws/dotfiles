@@ -201,6 +201,7 @@ exit 1
         relative_files = ['.zshrc', '.fzf.zsh', '.zsh/env.zsh', '.zsh/aliases.zsh',
                           '.zsh/scripts/projects.sh', '.zsh/bin/man-pager',
                           '.config/fzf/theme.sh']
+        relative_files += [str(p.relative_to(HOME)) for p in (HOME / '.config/fzf/themes').glob('*.sh')]
         relative_files += [str(p.relative_to(HOME)) for p in (HOME / '.zsh/config').glob('*.zsh')]
         relative_files += [str(p.relative_to(HOME)) for p in (HOME / '.zsh/functions').glob('*.zsh')
                            if p.name != 'deploy.zsh']

@@ -11,6 +11,10 @@ import shutil
 import subprocess
 import sys
 import tempfile
+try:
+    import tomllib
+except ModuleNotFoundError:
+    tomllib = None
 from xml.parsers.expat import ExpatError
 
 
@@ -109,6 +113,23 @@ def syntax_errors(files):
                             errors.append(message or f'{path}: {interpreter} syntax check failed')
             elif path.endswith('.py'):
                 ast.parse(content, filename=path)
+            elif path.endswith('.rb'):
+                ruby = shutil.which('ruby')
+                if not ruby:
+                    errors.append(f'{path}: required interpreter missing: ruby')
+                else:
+                    with tempfile.NamedTemporaryFile(suffix='.rb') as snapshot:
+                        snapshot.write(content)
+                        snapshot.flush()
+                        result = subprocess.run(
+                            [ruby, '-c', snapshot.name], text=True,
+                            stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                        )
+                        if result.returncode:
+                            message = result.stderr.strip().replace(snapshot.name, path)
+                            errors.append(message or f'{path}: ruby syntax check failed')
+            elif path.endswith('.toml') and tomllib is not None:
+                tomllib.loads(content.decode('utf-8'))
             elif path.endswith(('.json', '.alfredappearance')):
                 json.loads(content)
             elif path.endswith('.plist'):
